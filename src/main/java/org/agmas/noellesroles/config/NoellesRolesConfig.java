@@ -8,8 +8,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.Noellesroles;
 
-import java.util.List;
-
 public class NoellesRolesConfig {
     public static ConfigClassHandler<NoellesRolesConfig> HANDLER = ConfigClassHandler.createBuilder(NoellesRolesConfig.class)
             .id(Identifier.of(Noellesroles.MOD_ID, "config"))

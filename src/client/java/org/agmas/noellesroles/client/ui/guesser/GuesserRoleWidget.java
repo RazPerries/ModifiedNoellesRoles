@@ -9,10 +9,6 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ChatInputSuggestor;
 import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.OrderedText;
-import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.noellesroles.Noellesroles;
@@ -20,7 +16,6 @@ import org.agmas.noellesroles.packet.GuessC2SPacket;
 
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.UUID;
 
 public class GuesserRoleWidget extends TextFieldWidget {
     public final LimitedInventoryScreen screen;

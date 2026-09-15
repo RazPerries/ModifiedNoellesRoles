@@ -2,9 +2,6 @@ package org.agmas.noellesroles.client.renderer;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.WatheClient;
-import dev.doctor4t.wathe.entity.FirecrackerEntity;
-import dev.doctor4t.wathe.entity.NoteEntity;
-import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumerProvider;

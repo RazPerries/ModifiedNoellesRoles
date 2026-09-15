@@ -1,7 +1,5 @@
 package org.agmas.noellesroles.item;
 
-import dev.doctor4t.wathe.entity.FirecrackerEntity;
-import dev.doctor4t.wathe.index.WatheEntities;
 import dev.doctor4t.wathe.util.AdventureUsable;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;

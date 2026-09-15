@@ -3,14 +3,11 @@ package org.agmas.noellesroles.mixin.host;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.block.SmallDoorBlock;
-import dev.doctor4t.wathe.block.TrainDoorBlock;
-import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import org.agmas.noellesroles.ModItems;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(SmallDoorBlock.class)
 public abstract class MasterKeySmallDoorMixin {

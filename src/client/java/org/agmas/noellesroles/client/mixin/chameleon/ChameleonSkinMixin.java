@@ -1,7 +1,6 @@
 package org.agmas.noellesroles.client.mixin.chameleon;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
