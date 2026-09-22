@@ -40,7 +40,7 @@ public class ExecutionerConfirmMixin {
             if (executioner == null) continue;
             boolean invalidKill = false;
             if (killer != null) {
-                if (gameWorldComponent.getRole(killer).canUseKiller() || (Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(killer)) && !gameWorldComponent.isRole(killer, Noellesroles.EXECUTIONER))) invalidKill = true;
+                if (gameWorldComponent.getRole(killer) == null || gameWorldComponent.getRole(killer).canUseKiller() || (Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(killer)) && !gameWorldComponent.isRole(killer, Noellesroles.EXECUTIONER))) invalidKill = true;
             }
             ExecutionerPlayerComponent executionerPlayerComponent = ExecutionerPlayerComponent.KEY.get(executioner);
             PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(executioner);
