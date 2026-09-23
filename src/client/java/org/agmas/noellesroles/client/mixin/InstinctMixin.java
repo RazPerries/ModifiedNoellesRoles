@@ -18,6 +18,7 @@ import net.minecraft.util.Formatting;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
+import org.agmas.noellesroles.chameleon.ChameleonPlayerComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
 import org.agmas.noellesroles.voodoo.VoodooPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,6 +34,9 @@ public abstract class InstinctMixin {
 
 
     @Shadow public static KeyBinding instinctKeybind;
+
+    @Shadow
+    public static GameWorldComponent gameComponent;
 
     @ModifyReturnValue(method = "isInstinctEnabled", at = @At("RETURN"))
     private static boolean b(boolean original) {
@@ -62,28 +66,29 @@ public abstract class InstinctMixin {
 
     @Inject(method = "getInstinctHighlight", at = @At("HEAD"), cancellable = true)
     private static void getInstinctHighlightColor(Entity target, CallbackInfoReturnable<Integer> cir) {
-        GameWorldComponent gameWorldComponent = (GameWorldComponent) GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
+        GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
         WorldModifierComponent worldModifierComponent = WorldModifierComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
-        if (worldModifierComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.SIXTH_SENSE) && !MinecraftClient.getInstance().player.isSpectator()) {
+
+        // Sixth Sense
+        if (worldModifierComponent.isModifier(MinecraftClient.getInstance().player, Noellesroles.SIXTH_SENSE) && !MinecraftClient.getInstance().player.isSpectator()) {
             if (target instanceof ItemEntity) {
                 if (MinecraftClient.getInstance().player.squaredDistanceTo(target) <= (8.0 * 5.0)) {
                     cir.setReturnValue(Color.ORANGE.getRGB());
-                    return;
+                    cir.cancel();
                 }
             }
         }
         if (target instanceof PlayerEntity) {
-            if (!((PlayerEntity)target).isSpectator()) {
-                BartenderPlayerComponent bartenderPlayerComponent = BartenderPlayerComponent.KEY.get((PlayerEntity) target);
-                PlayerPoisonComponent playerPoisonComponent =  PlayerPoisonComponent.KEY.get((PlayerEntity) target);
+            // Bartender
+            if (!(target).isSpectator()) {
+                BartenderPlayerComponent bartenderPlayerComponent = BartenderPlayerComponent.KEY.get(target);
                 if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.BARTENDER) && bartenderPlayerComponent.glowTicks > 0) {
-                    cir.setReturnValue(Color.GREEN.getRGB());
+                    cir.setReturnValue(Noellesroles.BARTENDER.color());
                 }
             }
-        }
-        if (target instanceof PlayerEntity) {
-            if (!((PlayerEntity)target).isSpectator()) {
-                VoodooPlayerComponent voodooPlayerComponent = VoodooPlayerComponent.KEY.get((PlayerEntity) MinecraftClient.getInstance().player);
+            // Voodoo
+            if (!(target).isSpectator()) {
+                VoodooPlayerComponent voodooPlayerComponent = VoodooPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
                 if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VOODOO) && voodooPlayerComponent.glowTicks > 0) {
                     if (voodooPlayerComponent.target.equals(target.getUuid())) {
                         cir.setReturnValue(Noellesroles.VOODOO.color());
@@ -91,22 +96,22 @@ public abstract class InstinctMixin {
                     }
                 }
             }
-        }
-        if (target instanceof PlayerEntity) {
+            // Executioner
             if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.EXECUTIONER)) {
-                ExecutionerPlayerComponent executionerPlayerComponent = (ExecutionerPlayerComponent) ExecutionerPlayerComponent.KEY.get((PlayerEntity) MinecraftClient.getInstance().player);
+                ExecutionerPlayerComponent executionerPlayerComponent = ExecutionerPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
                 if (executionerPlayerComponent.target.equals(target.getUuid())) {
                     cir.setReturnValue(Color.YELLOW.getRGB());
                     cir.cancel();
                 }
             }
+            // Conspirator
             if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.CONSPIRATOR) && WatheClient.isInstinctEnabled()) {
                 if ((gameWorldComponent.canUseKillerFeatures((PlayerEntity) target) || Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole((PlayerEntity) target)))) {
                     cir.setReturnValue(Color.RED.getRGB());
                     cir.cancel();
                 }
             }
-            if (!((PlayerEntity)target).isSpectator() && WatheClient.isInstinctEnabled()) {
+            if (!(target).isSpectator() && WatheClient.isInstinctEnabled()) {
                 Role role = gameWorldComponent.getRole((PlayerEntity) target);
                 if (role != null) {
                     if (WatheClient.isKiller() && WatheClient.isPlayerAliveAndInSurvival()) {
@@ -120,10 +125,28 @@ public abstract class InstinctMixin {
                     }
                 }
             }
-            if (!((PlayerEntity)target).isSpectator() && WatheClient.isInstinctEnabled()) {
+            if (!(target).isSpectator() && WatheClient.isInstinctEnabled()) {
                 if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.EXECUTIONER) && WatheClient.isPlayerAliveAndInSurvival()) {
                     cir.setReturnValue(Noellesroles.EXECUTIONER.color());
                     cir.cancel();
+                }
+            }
+            // Chameleon
+            if (worldModifierComponent.isModifier((PlayerEntity) target, Noellesroles.CHAMELEON)) {
+                if ((!gameWorldComponent.isInnocent((PlayerEntity) target) && !gameWorldComponent.isInnocent(MinecraftClient.getInstance().player))
+                || gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.EXECUTIONER)
+                || gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VOODOO)) {
+                } else {
+                    ChameleonPlayerComponent chameleonPlayerComponent = ChameleonPlayerComponent.KEY.get(target);
+                    // Hiding for 30s
+                    if (target.distanceTo(MinecraftClient.getInstance().player) >= 8 && chameleonPlayerComponent.hidingTicks > 600) {
+                        cir.setReturnValue(-1);
+                        cir.cancel();
+                        // Hiding for 5s
+                    } else if (target.distanceTo(MinecraftClient.getInstance().player) >= 30 && chameleonPlayerComponent.hidingTicks > 100) {
+                        cir.setReturnValue(-1);
+                        cir.cancel();
+                    }
                 }
             }
         }
