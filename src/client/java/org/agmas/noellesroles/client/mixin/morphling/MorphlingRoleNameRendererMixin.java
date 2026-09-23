@@ -10,7 +10,10 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.agmas.noellesroles.ConfigWorldComponent;
+import org.agmas.noellesroles.Noellesroles;
+import org.agmas.noellesroles.chameleon.ChameleonPlayerComponent;
 import org.agmas.noellesroles.client.NoellesrolesClient;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,6 +33,9 @@ public abstract class MorphlingRoleNameRendererMixin {
         }
         if (instance.isInvisible()) {
             return Text.literal("");
+        }
+        if (WorldModifierComponent.KEY.get(instance.getWorld()).isModifier(instance, Noellesroles.CHAMELEON)) {
+            if (ChameleonPlayerComponent.KEY.get(instance).hidingTicks > 600) return Text.literal("");
         }
         if ((MorphlingPlayerComponent.KEY.get(instance)).getMorphTicks() > 0) {
             if (instance.getWorld().getPlayerByUuid(MorphlingPlayerComponent.KEY.get(instance).disguise) != null) {

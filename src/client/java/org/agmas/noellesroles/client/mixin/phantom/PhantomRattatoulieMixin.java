@@ -18,6 +18,6 @@ public abstract class PhantomRattatoulieMixin {
     public void phantomRatMixin(MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int i, LivingEntity livingEntity, float f, float g, float h, float j, float k, float l, CallbackInfo ci) {
        if (livingEntity.isInvisible()) ci.cancel();
        WorldModifierComponent worldModifierComponent = WorldModifierComponent.KEY.get(livingEntity.getWorld());
-       if (worldModifierComponent.isRole(livingEntity.getUuid(), Noellesroles.CHAMELEON)) ci.cancel();
+       if (worldModifierComponent.isModifier(livingEntity.getUuid(), Noellesroles.CHAMELEON)) ci.cancel();
     }
 }
