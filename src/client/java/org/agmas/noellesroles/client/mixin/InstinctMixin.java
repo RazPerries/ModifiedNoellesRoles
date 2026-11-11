@@ -6,6 +6,7 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerInstinctComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.client.WatheClient;
+import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.util.InstinctUseC2SPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
@@ -19,8 +20,10 @@ import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 import org.agmas.noellesroles.chameleon.ChameleonPlayerComponent;
+import org.agmas.noellesroles.coroner.BodyDeathReasonComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
 import org.agmas.noellesroles.voodoo.VoodooPlayerComponent;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -76,6 +79,17 @@ public abstract class InstinctMixin {
                     cir.setReturnValue(Color.ORANGE.getRGB());
                     cir.cancel();
                 }
+            }
+        }
+        // Vulture
+        if (target instanceof @NotNull PlayerBodyEntity) {
+            BodyDeathReasonComponent bodyDeathReasonComponent = BodyDeathReasonComponent.KEY.get(target);
+            if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VULTURE) && !bodyDeathReasonComponent.vultured && !MinecraftClient.getInstance().player.isSpectator()
+                    && ((!gameWorldComponent.isRole(((PlayerBodyEntity) target).getPlayerUuid(), Noellesroles.NOISEMAKER) && target.age <= 8*20)
+                    || (!(gameWorldComponent.isRole(((PlayerBodyEntity) target).getPlayerUuid(), Noellesroles.NOISEMAKER) && target.age <= 60*20) && MinecraftClient.getInstance().player.squaredDistanceTo(target) <= (8.0 * 5.0)))
+            ) {
+                cir.setReturnValue(new Color(255, 90, 40).getRGB());
+                cir.cancel();
             }
         }
         if (target instanceof PlayerEntity) {
