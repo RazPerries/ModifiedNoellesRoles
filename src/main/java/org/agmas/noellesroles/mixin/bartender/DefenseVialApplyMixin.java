@@ -31,7 +31,7 @@ public abstract class DefenseVialApplyMixin {
                 blockEntity.setPoisoner(null);
                 player.getStackInHand(Hand.MAIN_HAND).decrement(1);
                 player.playSoundToPlayer(SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS, 0.5F, 1.0F);
-                cir.setReturnValue(ActionResult.SUCCESS);
+                cir.setReturnValue(ActionResult.CONSUME);
                 cir.cancel();
             }
         }

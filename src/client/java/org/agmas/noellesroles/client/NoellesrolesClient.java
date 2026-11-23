@@ -101,6 +101,9 @@ public class NoellesrolesClient implements ClientModInitializer {
             tooltipHelper(ModItems.DEFENSE_VIAL, itemStack, list);
             tooltipHelper(ModItems.ROLE_MINE, itemStack, list);
             tooltipHelper(ModItems.DELUSION_VIAL, itemStack, list);
+            tooltipHelper(ModItems.FAKE_KNIFE, itemStack, list);
+            tooltipHelper(ModItems.FAKE_REVOLVER, itemStack, list);
+            tooltipHelper(ModItems.MASTER_KEY, itemStack, list);
             tooltipHelper(ModItems.SHORTFUSE_FIRECRACKER, itemStack, list);
             tooltipHelper(ModItems.MODIFIER_STEALER, itemStack, list);
         }));

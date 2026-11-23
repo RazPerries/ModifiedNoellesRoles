@@ -16,7 +16,7 @@ public class DefenseVialHandMixin {
     private static ItemStack view(AbstractClientPlayerEntity instance, Hand hand, Operation<ItemStack> original) {
 
         ItemStack ret = original.call(instance, hand);
-        if (ret.isOf(ModItems.DEFENSE_VIAL)) {
+        if (ret.isOf(ModItems.DEFENSE_VIAL) || ret.isOf(ModItems.DELUSION_VIAL)) {
             ret = ItemStack.EMPTY;
         }
 
