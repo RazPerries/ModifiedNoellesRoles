@@ -35,7 +35,7 @@ public abstract class MorphlingRoleNameRendererMixin {
             return Text.literal("");
         }
         if (WorldModifierComponent.KEY.get(instance.getWorld()).isModifier(instance, Noellesroles.CHAMELEON)) {
-            if (ChameleonPlayerComponent.KEY.get(instance).hidingTicks > 600) return Text.literal("");
+            if (ChameleonPlayerComponent.KEY.get(instance).hidingTicks > 400) return Text.literal("");
         }
         if ((MorphlingPlayerComponent.KEY.get(instance)).getMorphTicks() > 0) {
             if (instance.getWorld().getPlayerByUuid(MorphlingPlayerComponent.KEY.get(instance).disguise) != null) {

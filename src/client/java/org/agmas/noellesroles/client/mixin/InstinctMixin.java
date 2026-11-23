@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerInstinctComponent;
-import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.util.InstinctUseC2SPayload;
@@ -152,8 +151,8 @@ public abstract class InstinctMixin {
                 || gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VOODOO)) {
                 } else {
                     ChameleonPlayerComponent chameleonPlayerComponent = ChameleonPlayerComponent.KEY.get(target);
-                    // Hiding for 30s
-                    if (target.distanceTo(MinecraftClient.getInstance().player) >= 8 && chameleonPlayerComponent.hidingTicks > 600) {
+                    // Hiding for 20s
+                    if (target.distanceTo(MinecraftClient.getInstance().player) >= 8 && chameleonPlayerComponent.hidingTicks > 400) {
                         cir.setReturnValue(-1);
                         cir.cancel();
                         // Hiding for 5s
