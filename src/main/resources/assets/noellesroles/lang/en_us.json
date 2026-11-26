@@ -93,8 +93,6 @@
   "item.noellesroles.trapper_report": "Trapper Report",
   "item.noellesroles.role_mine": "Role Mine",
   "item.noellesroles.role_mine.tooltip": "Right click to place down on Floors or Ceilings.\nInvisible to other players, both placed and in hand\nCurrently Unused. Will have a purpose soon though",
-  "item.noellesroles.shortfuse_firecracker": "Short-Fused Firecracker",
-  "item.noellesroles.shortfuse_firecracker.tooltip": "Use on a ground surface. Starts a 5s fuse\nHPops into the sound of a gunshot\nNo CD | Single-Use | Visible",
   "item.noellesroles.modifier_stealer": "Modifier Stealer",
   "item.noellesroles.modifier_stealer.tooltip": "Use on a non-vultured body to steal their modifier.\nSingle use, 10s cooldown\nBlacklisted Modifiers: Tiny, Bellringer",
 
