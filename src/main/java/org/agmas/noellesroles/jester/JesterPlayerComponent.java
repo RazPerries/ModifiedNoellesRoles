@@ -6,13 +6,16 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.client.gui.RoleAnnouncementTexts;
+import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.util.AnnounceWelcomePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.config.HarpyModLoaderConfig;
@@ -32,7 +35,9 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     private final PlayerEntity player;
     public int jestCount;
     public int jestRequired;
-    public boolean hasBecomeKiller = false;
+    public boolean hasBecomeKiller;
+    public boolean hasShank;
+    public int jestVestTicks;
 
     // Jest Values for Jester activities
     public int jestKillActivity = 100;
@@ -44,6 +49,8 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
         this.jestCount = 0;
         this.jestRequired = 0;
         this.hasBecomeKiller = false;
+        this.jestVestTicks = -1;
+        this.hasShank = false;
         this.sync();
     }
 
@@ -51,6 +58,9 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
         this.player = player;
         this.jestCount = 0;
         this.jestRequired = 0;
+        this.hasBecomeKiller = false;
+        this.jestVestTicks = -1;
+        this.hasShank = false;
     }
 
     public void sync() {
@@ -58,6 +68,17 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     }
 
     public void serverTick() {
+        if (this.jestVestTicks > 0) {
+            this.jestVestTicks--;
+        }
+        if (this.jestVestTicks == 0) {
+            this.hasShank = false;
+            this.jestVestTicks = -1;
+            if (this.player.getInventory().contains(WatheItems.SHANK.getDefaultStack())) {
+                this.player.sendMessage(Text.literal("Fun's over.").withColor(Noellesroles.JESTER.color()), true);
+                this.player.getInventory().remove(itemStack -> itemStack.isOf(WatheItems.SHANK), Integer.MAX_VALUE, this.player.playerScreenHandler.getCraftingInput());
+            }
+        }
         if (this.jestRequired > 0 && !this.hasBecomeKiller) {
             if (this.jestCount >= this.jestRequired) {
                 this.triggerBecomeKiller();
@@ -96,13 +117,30 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
         this.sync();
     }
 
+    public void setJestVestTicks(int ticks) {
+        this.jestVestTicks = ticks;
+        this.sync();
+    }
+
+    public void jestShankPrank() {
+        this.jestVestTicks = GameConstants.getInTicks(0, 30);
+        this.hasShank = true;
+        this.player.sendMessage(Text.literal("I have 30s to stab someone.").withColor(Noellesroles.JESTER.color()), true);
+        this.addJestCount(this.jestMajorActivity);
+        this.player.giveItemStack(WatheItems.SHANK.getDefaultStack());
+    }
+
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         tag.putInt("jestCount", this.jestCount);
         tag.putInt("jestRequired", this.jestRequired);
+        tag.putInt("jestVestTicks", this.jestVestTicks);
+        tag.putBoolean("hasShank", this.hasShank);
     }
 
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.jestCount = tag.contains("jestCount") ? tag.getInt("jestCount") : 0;
         this.jestRequired = tag.contains("jestRequired") ? tag.getInt("jestRequired") : 0;
+        this.jestVestTicks = tag.contains("jestVestTicks") ? tag.getInt("jestVestTicks") : 0;
+        this.hasShank = tag.contains("hasShank") && tag.getBoolean("hasShank");
     }
 }

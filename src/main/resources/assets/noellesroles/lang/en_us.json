@@ -95,6 +95,8 @@
   "item.noellesroles.role_mine.tooltip": "Right click to place down on Floors or Ceilings.\nInvisible to other players, both placed and in hand\nCurrently Unused. Will have a purpose soon though",
   "item.noellesroles.modifier_stealer": "Modifier Stealer",
   "item.noellesroles.modifier_stealer.tooltip": "Use on a non-vultured body to steal their modifier.\nSingle use, 10s cooldown\nBlacklisted Modifiers: Tiny, Bellringer",
+  "item.noellesroles.jester_vest": "Jester Vest",
+  "item.noellesroles.jester_vest.tooltip": "Use this vest and prank an innocent player to get a shank. \nWorks similarly to the armor vest but lasts 15s\nWhen shot: Gain a shank that lasts for 30s\nCannot be used when you already have a shank\nNo CD | Single-Use | Visible (Evil Item)",
 
   "death_reason.wathe.gun_shot": "a bullet.",
   "death_reason.wathe.knife_stab": "a knife!",

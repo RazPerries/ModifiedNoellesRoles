@@ -9,6 +9,7 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.item.FakeKnifeItem;
+import org.agmas.noellesroles.item.JesterVestItem;
 import org.agmas.noellesroles.item.ModifierStealerItem;
 import org.agmas.noellesroles.item.RoleMineItem;
 
@@ -45,6 +46,10 @@ public class ModItems {
     public static final Item MODIFIER_STEALER = register(
             new ModifierStealerItem(new Item.Settings().maxCount(4)),
             "modifier_stealer"
+    );
+    public static final Item JESTER_VEST = register(
+            new JesterVestItem(new Item.Settings().maxCount(1)),
+            "jester_vest"
     );
     public static Item register(Item item, String id) {
         // Create the identifier for the item.

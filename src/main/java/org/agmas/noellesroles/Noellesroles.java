@@ -150,6 +150,7 @@ public class Noellesroles implements ModInitializer {
 
     public static ArrayList<ShopEntry> FRAMING_ROLES_SHOP = new ArrayList<>();
     public static ArrayList<ShopEntry> CONSPIRATOR_SHOP = new ArrayList<>();
+    public static ArrayList<ShopEntry> JESTER_SHOP = new ArrayList<>();
 
     public static Identifier VOODOO_MAGIC_DEATH_REASON = Identifier.of(Noellesroles.MOD_ID, "voodoo");
 
@@ -181,6 +182,7 @@ public class Noellesroles implements ModInitializer {
         FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
         FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 20, ShopEntry.Type.TOOL));
 
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.SHANK.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 70, ShopEntry.Type.TOOL));
         CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 30, ShopEntry.Type.POISON));
         CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.NOTE.getDefaultStack(), 10, ShopEntry.Type.TOOL));
@@ -194,6 +196,14 @@ public class Noellesroles implements ModInitializer {
                 return PlayerShopComponent.useBlackout(player);
             }
         });
+
+        JESTER_SHOP.add(new FramingShopEntry(ModItems.JESTER_VEST.getDefaultStack(), 100, ShopEntry.Type.WEAPON));
+        JESTER_SHOP.add(new FramingShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 50, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new FramingShopEntry(WatheItems.CROWBAR.getDefaultStack(), 40, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new FramingShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 30, ShopEntry.Type.POISON));
+        JESTER_SHOP.add(new FramingShopEntry(WatheItems.NOTE.getDefaultStack(), 5, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new FramingShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new FramingShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 20, ShopEntry.Type.TOOL));
 
         NoellesRolesConfig.HANDLER.load();
         ModItems.init();
@@ -236,21 +246,6 @@ public class Noellesroles implements ModInitializer {
 
 
     public void registerEvents() {
-        //
-        // Bartender / Jester Psycho Invulnerability
-        //
-        AllowPlayerDeath.EVENT.register(((playerEntity, killer,identifier) -> {
-            if (identifier == GameConstants.DeathReasons.FELL_OUT_OF_TRAIN) return true;
-
-            BartenderPlayerComponent bartenderPlayerComponent = BartenderPlayerComponent.KEY.get(playerEntity);
-            if (bartenderPlayerComponent.armor > 0) {
-                playerEntity.getWorld().playSound(playerEntity, playerEntity.getBlockPos(), WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 5.0F, 1.0F);
-                bartenderPlayerComponent.armor--;
-                return false;
-            }
-
-            return true;
-        }));
         //
         // Mimic & Executioner backfire
         //
