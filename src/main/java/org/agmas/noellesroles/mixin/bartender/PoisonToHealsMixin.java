@@ -20,7 +20,7 @@ public abstract class PoisonToHealsMixin {
     @Shadow @Final private PlayerEntity player;
 
     @Inject(method = "setPoisonTicks", at = @At("HEAD"), cancellable = true)
-    private void defenseVialApply(int ticks, UUID poisoner, CallbackInfo ci) {
+    private void defenseVialApply(int ticks, UUID poisoner, boolean isFakePoison, CallbackInfo ci) {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
         if (gameWorldComponent.isRole(poisoner, Noellesroles.BARTENDER)) {
             if (player.getWorld().getPlayerByUuid(poisoner) == null) return;

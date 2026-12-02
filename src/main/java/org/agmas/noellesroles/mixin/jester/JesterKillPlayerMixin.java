@@ -20,7 +20,7 @@ public class JesterKillPlayerMixin {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(victim.getWorld());
             if (gameWorldComponent.isRole(killer, Noellesroles.JESTER)) {
                 JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(killer);
-                jesterPlayerComponent.jestCount += jesterPlayerComponent.jestKillPlayer;
+                jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestKillActivity);
             }
         }
     }

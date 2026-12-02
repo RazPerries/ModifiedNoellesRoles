@@ -35,11 +35,10 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     public boolean hasBecomeKiller = false;
 
     // Jest Values for Jester activities
-    public int jestKillPlayer = 100;
-    public int jestDelusionPlayer = 3;
-    public int jestDelusionUsed = 2;
-    public int jestUseFirecracker = 1;
-    public int jestPryDoors = 2;
+    public int jestKillActivity = 100;
+    public int jestMajorActivity = 3;
+    public int jestMinorActivity = 2;
+    public int jestLowestActivity = 1;
 
     public void reset() {
         this.jestCount = 0;
@@ -50,8 +49,8 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
 
     public JesterPlayerComponent(PlayerEntity player) {
         this.player = player;
-        jestCount = 0;
-        jestRequired = 0;
+        this.jestCount = 0;
+        this.jestRequired = 0;
     }
 
     public void sync() {
@@ -59,25 +58,16 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     }
 
     public void serverTick() {
-        if (!this.hasBecomeKiller && this.jestCount > 0) {
-            this.notInGameReset();
-            if (this.jestRequired > 0) {
-                if (this.jestCount >= this.jestRequired) {
-                    this.triggerBecomeKiller();
-                }
+        if (this.jestRequired > 0 && !this.hasBecomeKiller) {
+            if (this.jestCount >= this.jestRequired) {
+                this.triggerBecomeKiller();
             }
-        }
-    }
-
-    public void notInGameReset() {
-        if (GameWorldComponent.KEY.get(this.player.getWorld()).getRole(this.player) == null) {
-            this.reset();
         }
     }
 
     public void triggerBecomeKiller() {
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(this.player.getWorld());
-        if (!gameWorld.isRole(this.player, Noellesroles.JESTER) && GameFunctions.isPlayerSpectatingOrCreative(this.player)) return;
+        if (!gameWorld.isRole(this.player, Noellesroles.JESTER) || GameFunctions.isPlayerSpectatingOrCreative(this.player)) return;
         ArrayList<Role> shuffledKillerRoles = new ArrayList<>(WatheRoles.ROLES);
         shuffledKillerRoles.removeIf(role -> Harpymodloader.VANNILA_ROLES.contains(role) || !role.canUseKiller() || HarpyModLoaderConfig.HANDLER.instance().disabled.contains(role.identifier().toString()));
         if (shuffledKillerRoles.isEmpty()) shuffledKillerRoles.add(WatheRoles.KILLER);
@@ -98,6 +88,11 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     public void clearCounts() {
         this.hasBecomeKiller = true;
         this.jestCount = 0;
+        this.sync();
+    }
+
+    public void addJestCount(int count) {
+        this.jestCount += count;
         this.sync();
     }
 

@@ -28,8 +28,7 @@ public abstract class JesterCrowbarUseMixin {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
             if (gameWorldComponent.isRole(player, Noellesroles.JESTER)) {
                 JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(player);
-                jesterPlayerComponent.jestCount += jesterPlayerComponent.jestPryDoors;
-                jesterPlayerComponent.sync();
+                jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestMinorActivity);
             }
         }
     }

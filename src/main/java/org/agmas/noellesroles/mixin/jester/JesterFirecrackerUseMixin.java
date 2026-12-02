@@ -21,8 +21,7 @@ public abstract class JesterFirecrackerUseMixin {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
         if (gameWorldComponent.isRole(player, Noellesroles.JESTER)) {
             JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(player);
-            jesterPlayerComponent.jestCount += jesterPlayerComponent.jestUseFirecracker;
-            jesterPlayerComponent.sync();
+            jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestLowestActivity);
         }
     }
 }

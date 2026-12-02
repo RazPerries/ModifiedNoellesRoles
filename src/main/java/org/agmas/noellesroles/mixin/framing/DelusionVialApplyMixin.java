@@ -25,20 +25,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class DelusionVialApplyMixin {
 
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
-    private void defenseVialApply(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
+    private void delusionVialApply(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (world.isClient) return;
         if (player.isCreative()) return;
         BlockEntity platter = world.getBlockEntity(pos);
         if (platter instanceof BeveragePlateBlockEntity blockEntity) {
             if (player.getStackInHand(Hand.MAIN_HAND).isOf(ModItems.DELUSION_VIAL) && blockEntity.getPoisoner() == null) {
-                blockEntity.setPoisoner(player.getUuidAsString());
+                blockEntity.setPoisoner(player.getUuidAsString(), true);
                 player.getStackInHand(Hand.MAIN_HAND).decrement(1);
                 player.playSoundToPlayer(SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS, 0.5F, 1.0F);
                 GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
                 if (gameWorldComponent.isRole(player, Noellesroles.JESTER)) {
                     JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(player);
-                    jesterPlayerComponent.jestCount += jesterPlayerComponent.jestDelusionUsed;
-                    jesterPlayerComponent.sync();
+                    jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestMinorActivity);
                 }
                 cir.setReturnValue(ActionResult.SUCCESS);
                 cir.cancel();

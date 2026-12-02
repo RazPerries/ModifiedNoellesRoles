@@ -22,7 +22,7 @@ public class VultureNoPoisonMixin {
         private PlayerEntity player;
 
         @Inject(method = "setPoisonTicks", at = @At("HEAD"), cancellable = true)
-        private void noVulturePoison(int ticks, UUID poisoner, @NotNull CallbackInfo ci) {
+        private void noVulturePoison(int ticks, UUID poisoner, boolean isFakePoison, @NotNull CallbackInfo ci) {
             GameWorldComponent gameWorld = GameWorldComponent.KEY.get(this.player.getWorld());
             if (gameWorld.isRole(this.player, Noellesroles.VULTURE)) {
                 ci.cancel();
