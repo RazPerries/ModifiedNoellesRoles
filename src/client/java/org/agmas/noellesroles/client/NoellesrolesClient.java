@@ -108,6 +108,7 @@ public class NoellesrolesClient implements ClientModInitializer {
             WatheItemTooltips.addCooldownText(ModItems.ROLE_MINE, list, itemStack);
             WatheItemTooltips.addCooldownText(ModItems.FAKE_REVOLVER, list, itemStack);
             WatheItemTooltips.addCooldownText(ModItems.MODIFIER_STEALER, list, itemStack);
+            WatheItemTooltips.addCooldownText(ModItems.MASTER_KEY, list, itemStack);
         }));
         ItemExtraModel.registerExtraModel(ModItems.ROLE_MINE);
     }

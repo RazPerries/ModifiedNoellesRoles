@@ -18,6 +18,7 @@ public class ModItems {
         GameConstants.ITEM_COOLDOWNS.put(FAKE_REVOLVER, GameConstants.getInTicks(0,8));
         GameConstants.ITEM_COOLDOWNS.put(MODIFIER_STEALER, GameConstants.getInTicks(0,10));
         GameConstants.ITEM_COOLDOWNS.put(ROLE_MINE, GameConstants.getInTicks(0,10));
+        GameConstants.ITEM_COOLDOWNS.put(MASTER_KEY, GameConstants.getInTicks(0,8));
     }
 
     public static final Item FAKE_KNIFE = register(

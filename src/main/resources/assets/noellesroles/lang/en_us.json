@@ -83,7 +83,7 @@
   "item.noellesroles.fake_revolver": "Fake Revolver",
   "item.noellesroles.fake_revolver.tooltip": "A revolver replica that can't hurt players\nLooks and sounds exactly like a revolver\n10s CD | Unlimited | Visible",
   "item.noellesroles.master_key": "Master Key",
-  "item.noellesroles.master_key.tooltip": "Can be used to open any locked door (excluding Vault Doors)\nNo CD | Unlimited | Visible",
+  "item.noellesroles.master_key.tooltip": "Can be used to open any locked door (excluding Vault Doors)\nNon-conductors have to shuffle the keys after use (8s cooldown on use)\n8s CD (Conductor 0s CD) | Unlimited | Visible",
   "item.noellesroles.fake_knife": "Fake Knife",
   "item.noellesroles.fake_knife.tooltip": "A fake knife that can't kill players but can knock players\nLooks and sounds exactly like a knife\nNo CD | Unlimited | Visible (Evil Item)",
   "item.noellesroles.defense_vial": "Cleansing Vial",
