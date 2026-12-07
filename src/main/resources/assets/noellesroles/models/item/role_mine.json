@@ -9,5 +9,13 @@
             "translation": [-999,-999,-99],
             "scale": [0,0,0]
         }
-    }
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "noellesroles:tracked_player": 1.0
+            },
+            "model": "noellesroles:item/role_mine_selected"
+        }
+    ]
 }

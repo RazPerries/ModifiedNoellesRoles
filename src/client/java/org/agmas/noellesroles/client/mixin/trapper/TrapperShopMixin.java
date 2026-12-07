@@ -4,10 +4,13 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import dev.doctor4t.wathe.util.ShopEntry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.registry.Registries;
 import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.ConfigWorldComponent;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.Noellesroles;
@@ -37,6 +40,9 @@ public abstract class TrapperShopMixin extends LimitedHandledScreen<PlayerScreen
         if (gameWorldComponent.isRole(player,Noellesroles.TRAPPER)) {
             List<ShopEntry> entries = new ArrayList<>();
             entries.add(new ShopEntry(ModItems.ROLE_MINE.getDefaultStack(), ConfigWorldComponent.KEY.get(player.getWorld()).roleMinePrice, ShopEntry.Type.POISON));
+            if (FabricLoader.getInstance().isModLoaded("kinswathe")) {
+                entries.add(new ShopEntry(Registries.ITEM.get(Identifier.of("kinswathe", "capture_device")).getDefaultStack(), 150, ShopEntry.Type.POISON));
+            }
             int apart = 36;
             int x = width / 2 - (entries.size()) * apart / 2 + 9;
             int shouldBeY = (((LimitedInventoryScreen)(Object)this).height - 32) / 2;

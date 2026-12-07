@@ -216,6 +216,7 @@ public class Noellesroles implements ModInitializer {
         Harpymodloader.setRoleMaximum(BETTER_VIGILANTE_ID,1);
         Harpymodloader.setRoleMaximum(BARTENDER_ID,1);
         Harpymodloader.setRoleMaximum(CONSPIRATOR_ID,1);
+        Harpymodloader.setRoleMaximum(TRAPPER_ID,1);
 
         Harpymodloader.MODIFIER_MAX.put(SIXTH_SENSE_ID, 1);
         Harpymodloader.MODIFIER_MAX.put(CHAMELEON_ID, 1);

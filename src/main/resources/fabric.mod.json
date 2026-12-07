@@ -43,7 +43,8 @@
       "noellesroles:jester",
       "noellesroles:phantom",
       "noellesroles:swapper",
-      "noellesroles:bellringer"
+      "noellesroles:bellringer",
+      "noellesroles:trapper"
     ]
   },
   "mixins": [

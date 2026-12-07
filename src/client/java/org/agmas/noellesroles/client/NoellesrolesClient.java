@@ -105,6 +105,7 @@ public class NoellesrolesClient implements ClientModInitializer {
             tooltipHelper(ModItems.MODIFIER_STEALER, itemStack, list);
             tooltipHelper(ModItems.JESTER_VEST, itemStack, list);
         }));
+        ItemExtraModel.registerExtraModel(ModItems.ROLE_MINE);
     }
 
     public void tooltipHelper(Item item, ItemStack itemStack, List<Text> list) {

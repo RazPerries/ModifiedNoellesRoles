@@ -21,6 +21,7 @@ import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 import org.agmas.noellesroles.chameleon.ChameleonPlayerComponent;
 import org.agmas.noellesroles.coroner.BodyDeathReasonComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
+import org.agmas.noellesroles.trapper.TrapperPlayerComponent;
 import org.agmas.noellesroles.voodoo.VoodooPlayerComponent;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -97,6 +98,13 @@ public abstract class InstinctMixin {
                 BartenderPlayerComponent bartenderPlayerComponent = BartenderPlayerComponent.KEY.get(target);
                 if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.BARTENDER) && bartenderPlayerComponent.glowTicks > 0) {
                     cir.setReturnValue(Noellesroles.BARTENDER.color());
+                }
+            }
+            // Trapper
+            if (!(target).isSpectator()) {
+                TrapperPlayerComponent trapperPlayerComponent = TrapperPlayerComponent.KEY.get(target);
+                if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER) && trapperPlayerComponent.getGlowTicks() > 0) {
+                    cir.setReturnValue(Noellesroles.TRAPPER.color());
                 }
             }
             // Voodoo
