@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.client.mixin.bellringer;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.client.gui.TimeRenderer;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -28,7 +29,8 @@ public class TimeRendererMixin {
     private static void renderBellringerHud(TextRenderer renderer, ClientPlayerEntity player, DrawContext context, float delta, CallbackInfo ci) {
         WorldModifierComponent modifierComp = WorldModifierComponent.KEY.get(player.getWorld());
 
-        if (modifierComp.isModifier(player, Noellesroles.BELLRINGER) && !player.isCreative() && !player.isSpectator()) {
+        if (modifierComp.isModifier(player, Noellesroles.BELLRINGER) && !WatheClient.isPlayerSpectatingOrCreative()
+                && GameWorldComponent.KEY.get(player.getWorld()).getRole(player) != null && !GameWorldComponent.KEY.get(player.getWorld()).getRole(player).canSeeTime()) {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
 
             if (gameWorldComponent.isRunning()) {

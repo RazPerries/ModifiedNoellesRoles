@@ -12,6 +12,7 @@
     "bartender.CocktailItemMixin",
     "bartender.DefenseVialApplyMixin",
     "bartender.PoisonToHealsMixin",
+    "bellringer.BellringerKillerMixin",
     "coroner.CoronerAddDeathReasonMixin",
     "executioner.ExecutionerConfirmMixin",
     "executioner.ExecutionerGunPickupMixin",
