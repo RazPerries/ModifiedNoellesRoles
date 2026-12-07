@@ -21,7 +21,7 @@ public class SerialKillerInstinctMixin {
         WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(this.player.getWorld());
         if (modifierComponent.isModifier(player, Noellesroles.SERIAL_KILLER)) {
             //Original: 0.5f
-            return 0.7f;
+            return Math.max(original + 0.2f, 0);
         }
         return original;
     }
@@ -31,7 +31,7 @@ public class SerialKillerInstinctMixin {
         WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(this.player.getWorld());
         if (modifierComponent.isModifier(player, Noellesroles.SERIAL_KILLER)) {
             //Original: 0.8f
-            return 0.6f;
+            return Math.max(original - 0.2f, 0);
         }
         return original;
     }

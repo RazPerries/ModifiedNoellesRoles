@@ -20,7 +20,7 @@ public class SerialKillerStaminaMixin {
     private float serialKillerStaminaRegen(float original) {
         WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(this.player.getWorld());
         if (modifierComponent.isModifier(player, Noellesroles.SERIAL_KILLER)) {
-            return 0.5f;
+            return Math.max(original + 0.25f, 0);
         }
         return original;
     }

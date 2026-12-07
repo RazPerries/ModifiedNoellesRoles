@@ -21,7 +21,7 @@ public class IronWillInstinctMixin {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
         if (modifierComponent.isModifier(player, Noellesroles.IRON_WILLED) && gameWorldComponent.canUseKillerFeatures(this.player)) {
             //Original: 100.0f
-            return 125.0f;
+            return Math.max(original + 25.0f, 0);
         }
         return original;
     }

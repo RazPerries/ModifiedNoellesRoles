@@ -21,9 +21,8 @@ public class HealthyMixin {
     private float healthyStamina(float original) {
         WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(this.player.getWorld());
         if (modifierComponent.isModifier(player, Noellesroles.HEALTHY)) {
-            return GameConstants.getInTicks(0, 10);
+            return Math.max(original + GameConstants.getInTicks(0, 10), 0);
         }
         return original;
     }
-
 }
