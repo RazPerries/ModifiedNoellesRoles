@@ -96,21 +96,20 @@ public class NoellesrolesClient implements ClientModInitializer {
         EntityRendererRegistry.register(NoellesRolesEntities.ROLE_MINE_ENTITY_ENTITY_TYPE, RoleMineEntityRenderer::new);
 
         ItemTooltipCallback.EVENT.register(((itemStack, tooltipContext, tooltipType, list) -> {
-            tooltipHelper(ModItems.DEFENSE_VIAL, itemStack, list);
-            tooltipHelper(ModItems.ROLE_MINE, itemStack, list);
-            tooltipHelper(ModItems.DELUSION_VIAL, itemStack, list);
-            tooltipHelper(ModItems.FAKE_KNIFE, itemStack, list);
-            tooltipHelper(ModItems.FAKE_REVOLVER, itemStack, list);
-            tooltipHelper(ModItems.MASTER_KEY, itemStack, list);
-            tooltipHelper(ModItems.MODIFIER_STEALER, itemStack, list);
-            tooltipHelper(ModItems.JESTER_VEST, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.DEFENSE_VIAL, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.ROLE_MINE, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.DELUSION_VIAL, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.FAKE_KNIFE, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.FAKE_REVOLVER, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.MASTER_KEY, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.MODIFIER_STEALER, itemStack, list);
+            WatheItemTooltips.addTooltipForItem(ModItems.JESTER_VEST, itemStack, list);
+
+            WatheItemTooltips.addCooldownText(ModItems.ROLE_MINE, list, itemStack);
+            WatheItemTooltips.addCooldownText(ModItems.FAKE_REVOLVER, list, itemStack);
+            WatheItemTooltips.addCooldownText(ModItems.MODIFIER_STEALER, list, itemStack);
         }));
         ItemExtraModel.registerExtraModel(ModItems.ROLE_MINE);
     }
 
-    public void tooltipHelper(Item item, ItemStack itemStack, List<Text> list) {
-        if (itemStack.isOf(item)) {
-            list.addAll(TextUtils.getTooltipForItem(item, Style.EMPTY.withColor(WatheItemTooltips.REGULAR_TOOLTIP_COLOR)));
-        }
-    }
 }
