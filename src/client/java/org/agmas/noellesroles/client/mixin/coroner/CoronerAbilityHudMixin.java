@@ -1,0 +1,51 @@
+package org.agmas.noellesroles.client.mixin.coroner;
+
+import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.hud.InGameHud;
+import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.text.Text;
+import net.minecraft.util.Colors;
+import org.agmas.noellesroles.AbilityPlayerComponent;
+import org.agmas.noellesroles.NoellesRolesConstants;
+import org.agmas.noellesroles.Noellesroles;
+import org.agmas.noellesroles.client.NoellesrolesClient;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(InGameHud.class)
+public abstract class CoronerAbilityHudMixin {
+    @Shadow
+    public abstract TextRenderer getTextRenderer();
+
+    @Inject(method = "render", at = @At("TAIL"))
+    public void phantomHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+        GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
+        AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
+        PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(MinecraftClient.getInstance().player);
+        if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.CORONER)) {
+            int drawY = context.getScaledWindowHeight();
+
+
+            Text line = Text.translatable("tip.coroner.body_ability", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText());
+
+            if (playerShopComponent.balance < NoellesRolesConstants.Coroner_BodyAbilityCost) {
+                line = Text.translatable("tip.noellesroles.ability_cannot_afford", NoellesRolesConstants.Coroner_BodyAbilityCost);
+            }
+
+            if (abilityPlayerComponent.cooldown > 0) {
+                line = Text.translatable("tip.noellesroles.cooldown", abilityPlayerComponent.cooldown/20);
+            }
+
+            drawY -= getTextRenderer().getWrappedLinesHeight(line, 999999);
+            context.drawTextWithShadow(getTextRenderer(), line, context.getScaledWindowWidth() - getTextRenderer().getWidth(line), drawY, Colors.LIGHT_GRAY);
+        }
+    }
+}
+

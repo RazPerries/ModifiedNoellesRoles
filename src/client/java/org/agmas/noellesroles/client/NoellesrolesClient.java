@@ -30,6 +30,7 @@ import org.agmas.noellesroles.NoellesRolesEntities;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.client.renderer.RoleMineEntityRenderer;
 import org.agmas.noellesroles.packet.AbilityC2SPacket;
+import org.agmas.noellesroles.packet.CoronerAbilityC2SPacket;
 import org.agmas.noellesroles.packet.VoodooTrackC2SPacket;
 import org.agmas.noellesroles.packet.VultureEatC2SPacket;
 import org.lwjgl.glfw.GLFW;
@@ -74,6 +75,12 @@ public class NoellesrolesClient implements ClientModInitializer {
                     if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VULTURE)) {
                         if (targetBody == null) return;
                         ClientPlayNetworking.send(new VultureEatC2SPacket(targetBody.getUuid()));
+                        return;
+                    }
+
+                    if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.CORONER)) {
+                        if (targetBody == null) return;
+                        ClientPlayNetworking.send(new CoronerAbilityC2SPacket(targetBody.getUuid()));
                         return;
                     }
 

@@ -47,7 +47,6 @@ import org.agmas.harpymodloader.events.ModifierAssigned;
 import org.agmas.harpymodloader.events.ResetPlayerEvent;
 import org.agmas.harpymodloader.modifiers.HMLModifiers;
 import org.agmas.harpymodloader.modifiers.Modifier;
-import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 import org.agmas.noellesroles.config.NoellesRolesConfig;
 import org.agmas.noellesroles.coroner.BodyDeathReasonComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
@@ -56,7 +55,6 @@ import org.agmas.noellesroles.framing.FramingShopEntry;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import org.agmas.noellesroles.packet.*;
-import org.agmas.noellesroles.phantom.PhantomPlayerComponent;
 import org.agmas.noellesroles.recaller.RecallerPlayerComponent;
 import org.agmas.noellesroles.swapper.SwapperPlayerComponent;
 import org.agmas.noellesroles.voodoo.VoodooPlayerComponent;
@@ -143,6 +141,7 @@ public class Noellesroles implements ModInitializer {
     public static final CustomPayload.Id<VultureEatC2SPacket> VULTURE_PACKET = VultureEatC2SPacket.ID;
     public static final CustomPayload.Id<VoodooTrackC2SPacket> VOODOO_PACKET = VoodooTrackC2SPacket.ID;
     public static final CustomPayload.Id<GuessC2SPacket> GUESS_PACKET = GuessC2SPacket.ID;
+    public static final CustomPayload.Id<CoronerAbilityC2SPacket> CORONER_PACKET = CoronerAbilityC2SPacket.ID;
     public static final ArrayList<Role> VANNILA_ROLES = new ArrayList<>();
     public static final ArrayList<Identifier> VANNILA_ROLE_IDS = new ArrayList<>();
     public static final ArrayList<Role> KILLER_SIDED_NEUTRALS = new ArrayList<>();
@@ -230,6 +229,7 @@ public class Noellesroles implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(VultureEatC2SPacket.ID, VultureEatC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(VoodooTrackC2SPacket.ID, VoodooTrackC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(GuessC2SPacket.ID, GuessC2SPacket.CODEC);
+        PayloadTypeRegistry.playC2S().register(CoronerAbilityC2SPacket.ID, CoronerAbilityC2SPacket.CODEC);
 
         registerEvents();
 
@@ -552,6 +552,28 @@ public class Noellesroles implements ModInitializer {
 
             }
         });
+        ServerPlayNetworking.registerGlobalReceiver(Noellesroles.CORONER_PACKET, (payload, context) -> {
+            GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(context.player().getWorld());
+            AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(context.player());
+            if (gameWorldComponent.isRole(context.player(), CORONER) && GameFunctions.isPlayerAliveAndSurvival(context.player())) {
+                PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(context.player());
+                if (abilityPlayerComponent.cooldown > 0 || playerShopComponent.balance < NoellesRolesConstants.Coroner_BodyAbilityCost) return;
+                abilityPlayerComponent.sync();
+                List<PlayerBodyEntity> playerBodyEntities = context.player().getWorld().getEntitiesByType(TypeFilter.equals(PlayerBodyEntity.class), context.player().getBoundingBox().expand(10), (playerBodyEntity -> {
+                    return playerBodyEntity.getUuid().equals(payload.playerBody());
+                }));
+                if (!playerBodyEntities.isEmpty()) {
+                    BodyDeathReasonComponent bodyDeathReasonComponent = BodyDeathReasonComponent.KEY.get(playerBodyEntities.getFirst());
+                    if (!bodyDeathReasonComponent.isExamined && (!Noellesroles.NOISEMAKER.identifier().equals(bodyDeathReasonComponent.playerRole) && !bodyDeathReasonComponent.vultured)) {
+                        context.player().playSoundToPlayer(SoundEvents.ITEM_BUNDLE_REMOVE_ONE, SoundCategory.MASTER, 1.0F, 0.5F);
+                        abilityPlayerComponent.cooldown = NoellesRolesConstants.Coroner_AbilityCooldown;
+                        playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Coroner_BodyAbilityCost);
+                        bodyDeathReasonComponent.isExamined = true;
+                        bodyDeathReasonComponent.sync();
+                    }
+                }
+            }
+        });
         ServerPlayNetworking.registerGlobalReceiver(Noellesroles.VOODOO_PACKET, (payload, context) -> {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(context.player().getWorld());
             if (gameWorldComponent.isRole(context.player(), VOODOO) && GameFunctions.isPlayerAliveAndSurvival(context.player())) {
@@ -609,8 +631,8 @@ public class Noellesroles implements ModInitializer {
                                 if (gameWorldComponent.isPsychoActive()) {
                                     context.player().sendMessage(Text.literal("You cannot swap players while psycho is active.").formatted(Formatting.DARK_RED), true);
                                 } else {
-                                    if (playerShopComponent.balance < swapperPlayerComponent.swapCost) {
-                                        context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", swapperPlayerComponent.swapCost).formatted(Formatting.DARK_RED), true);
+                                    if (playerShopComponent.balance < NoellesRolesConstants.Swapper_SwapCost) {
+                                        context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", NoellesRolesConstants.Swapper_SwapCost).formatted(Formatting.DARK_RED), true);
                                     } else {
                                         AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(context.player());
                                         PlayerEntity player1 = context.player().getWorld().getPlayerByUuid(payload.player2());
@@ -628,7 +650,7 @@ public class Noellesroles implements ModInitializer {
                                             if (player1 != context.player() && player2 != context.player()) {
                                                 context.player().sendMessage(Text.literal("Swapping " + player1.getDisplayName().getString() + " with " + player2.getDisplayName().getString() + ".").formatted(Formatting.DARK_RED), true);
                                             }
-                                            playerShopComponent.setBalance(playerShopComponent.balance - swapperPlayerComponent.swapCost);
+                                            playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Swapper_SwapCost);
                                             player1.sendMessage(Text.literal("You feel the air around you warp. You're being swapped!").formatted(Formatting.RED), true);
                                             player2.sendMessage(Text.literal("You feel the air around you warp. You're being swapped!").formatted(Formatting.RED), true);
                                             swapperPlayerComponent.getPlayerLocations(player1, player2);
@@ -714,18 +736,15 @@ public class Noellesroles implements ModInitializer {
             }
             //Phantom go invisible ability
             if (gameWorldComponent.isRole(context.player(), PHANTOM) && abilityPlayerComponent.cooldown <= 0) {
-                PhantomPlayerComponent phantomPlayerComponent = PhantomPlayerComponent.KEY.get(context.player());
                 PlayerPsychoComponent playerPsychoComponent = PlayerPsychoComponent.KEY.get(context.player());
                 PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(context.player());
-                if (playerShopComponent.balance < phantomPlayerComponent.invisCost) {
-                    context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", phantomPlayerComponent.invisCost).formatted(Formatting.DARK_RED), true);
+                if (playerShopComponent.balance < NoellesRolesConstants.Phantom_InvisCost) {
+                    context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", NoellesRolesConstants.Phantom_InvisCost).formatted(Formatting.DARK_RED), true);
                 } else {
                     if (playerPsychoComponent.psychoTicks == 0) {
-                        context.player().addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, phantomPlayerComponent.invisTimer * 20, 0, true, false, true));
-                        // NOTE: The ability cooldown, uptime, and charges are all handled in the PhantomPlayerComponent.java file. See there to modify the phantom.
-                        abilityPlayerComponent.cooldown = GameConstants.getInTicks(0, phantomPlayerComponent.invisCooldown);
-                        playerShopComponent.setBalance(playerShopComponent.balance - phantomPlayerComponent.invisCost);
-                        phantomPlayerComponent.sync();
+                        context.player().addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, NoellesRolesConstants.Phantom_InvisTimer, 0, true, false, true));
+                        abilityPlayerComponent.cooldown = NoellesRolesConstants.Phantom_InvisCooldown;
+                        playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Phantom_InvisCost);
                     }
                 }
             }

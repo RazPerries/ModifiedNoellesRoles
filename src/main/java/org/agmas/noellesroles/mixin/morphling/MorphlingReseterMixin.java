@@ -7,7 +7,6 @@ import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
-import org.agmas.noellesroles.phantom.PhantomPlayerComponent;
 import org.agmas.noellesroles.recaller.RecallerPlayerComponent;
 import org.agmas.noellesroles.swapper.SwapperPlayerComponent;
 import org.agmas.noellesroles.trapper.TrapperPlayerComponent;
@@ -28,7 +27,6 @@ public abstract class MorphlingReseterMixin {
         (RecallerPlayerComponent.KEY.get(player)).reset();
         (VulturePlayerComponent.KEY.get(player)).reset();
         (ExecutionerPlayerComponent.KEY.get(player)).reset();
-        (PhantomPlayerComponent.KEY.get(player)).reset();
         (JesterPlayerComponent.KEY.get(player)).reset();
         (SwapperPlayerComponent.KEY.get(player)).reset();
         (BartenderPlayerComponent.KEY.get(player)).reset();

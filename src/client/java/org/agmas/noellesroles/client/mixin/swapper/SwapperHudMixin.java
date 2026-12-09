@@ -9,8 +9,8 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import org.agmas.noellesroles.AbilityPlayerComponent;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
-import org.agmas.noellesroles.swapper.SwapperPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,12 +25,11 @@ public abstract class SwapperHudMixin {
     public void phantomHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
         AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
-        SwapperPlayerComponent swapperPlayerComponent = SwapperPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
 
         if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.SWAPPER)) {
             int drawY = context.getScaledWindowHeight();
 
-            Text line = Text.translatable("tip.swapper", swapperPlayerComponent.swapCost);
+            Text line = Text.translatable("tip.swapper", NoellesRolesConstants.Swapper_SwapCost);
 
             if (abilityPlayerComponent.cooldown > 0) {
                 line = Text.translatable("tip.noellesroles.cooldown", abilityPlayerComponent.cooldown/20);

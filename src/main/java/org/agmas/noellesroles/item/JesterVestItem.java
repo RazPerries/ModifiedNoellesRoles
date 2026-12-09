@@ -12,6 +12,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +38,7 @@ public class JesterVestItem extends Item implements AdventureUsable {
             JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(user);
             jesterPlayerComponent.setJestVestTicks(GameConstants.getInTicks(0,15));
             user.playSoundToPlayer(SoundEvents.ITEM_WOLF_ARMOR_REPAIR, SoundCategory.MASTER, 0.2F, 1F);
-            jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestMajorActivity);
+            jesterPlayerComponent.addJestCount(NoellesRolesConstants.Jester_MajorActivity);
             user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(1, user);
         }
         return TypedActionResult.success(user.getStackInHand(hand));

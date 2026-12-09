@@ -4,6 +4,7 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
@@ -20,7 +21,7 @@ public class JesterKillPlayerMixin {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(victim.getWorld());
             if (gameWorldComponent.isRole(killer, Noellesroles.JESTER)) {
                 JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(killer);
-                jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestKillActivity);
+                jesterPlayerComponent.addJestCount(NoellesRolesConstants.Jester_KillActivity);
             }
         }
     }

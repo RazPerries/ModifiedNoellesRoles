@@ -19,6 +19,7 @@ public class BodyDeathReasonComponent implements AutoSyncedComponent, ServerTick
     public Identifier playerRole = WatheRoles.CIVILIAN.identifier();
     public Identifier playerModifier = null;
     public boolean vultured = false;
+    public boolean isExamined = false;
     public PlayerBodyEntity playerBodyEntity;
 
     public void reset() {
@@ -38,6 +39,7 @@ public class BodyDeathReasonComponent implements AutoSyncedComponent, ServerTick
         tag.putString("playerRole", playerRole.toString());
         if (playerModifier != null) { tag.putString("playerModifier", playerModifier.toString()); }
         tag.putBoolean("vultured", vultured);
+        tag.putBoolean("isExamined", isExamined);
     }
 
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
@@ -46,6 +48,7 @@ public class BodyDeathReasonComponent implements AutoSyncedComponent, ServerTick
         if (tag.contains("playerModifier")) { this.playerModifier = Identifier.of(tag.getString("playerModifier")); }
         else { this.playerModifier = null; }
         this.vultured = tag.getBoolean("vultured");
+        this.isExamined = tag.getBoolean("isExamined");
     }
 
     @Override

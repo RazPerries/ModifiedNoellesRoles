@@ -5,6 +5,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
@@ -18,13 +19,6 @@ public class SwapperPlayerComponent implements AutoSyncedComponent, ServerTickin
     public static final ComponentKey<SwapperPlayerComponent> KEY = ComponentRegistry.getOrCreate(Identifier.of(Noellesroles.MOD_ID, "swapper"), SwapperPlayerComponent.class);
     private final PlayerEntity player;
     public int swapTicks = -1;
-    // Minimum time for teleport (in ticks)
-    public int minSwapTime = 30;
-    // Maximum time for teleport (in ticks)
-    public int maxSwapTime = 50;
-
-    // Ability cost
-    public int swapCost = 50;
 
     public PlayerEntity player1 = null;
     public PlayerEntity player2 = null;
@@ -77,7 +71,7 @@ public class SwapperPlayerComponent implements AutoSyncedComponent, ServerTickin
 
     public void setSwapTime() {
         Random random = new Random();
-        this.swapTicks = random.nextInt(minSwapTime,maxSwapTime);
+        this.swapTicks = random.nextInt(NoellesRolesConstants.Swapper_MinTimeTicks, NoellesRolesConstants.Swapper_MaxTimeTicks);
         this.sync();
     }
 

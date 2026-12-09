@@ -10,9 +10,9 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import org.agmas.noellesroles.AbilityPlayerComponent;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.client.NoellesrolesClient;
-import org.agmas.noellesroles.phantom.PhantomPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,20 +25,18 @@ public abstract class PhantomHudMixin {
 
     @Inject(method = "render", at = @At("TAIL"))
     public void phantomHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
-        GameWorldComponent gameWorldComponent = (GameWorldComponent) GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
-        AbilityPlayerComponent abilityPlayerComponent = (AbilityPlayerComponent) AbilityPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
-        PhantomPlayerComponent phantomPlayerComponent = PhantomPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
+        GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
+        AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(MinecraftClient.getInstance().player);
         PlayerPsychoComponent playerPsychoComponent = PlayerPsychoComponent.KEY.get(MinecraftClient.getInstance().player);
 
         if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.PHANTOM)) {
             int drawY = context.getScaledWindowHeight();
 
             //Invisibility ability cooldown (in seconds). Subtract from the ability uptime.
-            int abilityCooldown = phantomPlayerComponent.invisCooldown - phantomPlayerComponent.invisTimer;
+            int abilityCooldown = (NoellesRolesConstants.Phantom_InvisCooldown - NoellesRolesConstants.Phantom_InvisTimer)/20;
 
-            Text line = Text.translatable("tip.phantom", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText(), phantomPlayerComponent.invisCost);
+            Text line = Text.translatable("tip.phantom", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText(), NoellesRolesConstants.Phantom_InvisCost);
 
-            // NOTE: The ability cooldown, uptime, and charges are all handled in the PhantomPlayerComponent.java file. See there to modify the phantom.
             if (abilityCooldown <= abilityPlayerComponent.cooldown/20)  {
                 line = Text.translatable("tip.phantom.invisibility", (abilityPlayerComponent.cooldown/20) - abilityCooldown);
             } else if (abilityPlayerComponent.cooldown > 0) {

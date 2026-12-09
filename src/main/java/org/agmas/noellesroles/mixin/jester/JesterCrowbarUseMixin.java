@@ -8,6 +8,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
 import net.minecraft.world.World;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,7 +29,7 @@ public abstract class JesterCrowbarUseMixin {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
             if (gameWorldComponent.isRole(player, Noellesroles.JESTER)) {
                 JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(player);
-                jesterPlayerComponent.addJestCount(jesterPlayerComponent.jestMinorActivity);
+                jesterPlayerComponent.addJestCount(NoellesRolesConstants.Jester_MinorActivity);
             }
         }
     }

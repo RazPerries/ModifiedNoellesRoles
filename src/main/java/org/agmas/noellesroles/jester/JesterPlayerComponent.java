@@ -20,6 +20,7 @@ import net.minecraft.util.Identifier;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.config.HarpyModLoaderConfig;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
@@ -38,12 +39,6 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
     public boolean hasBecomeKiller;
     public boolean hasShank;
     public int jestVestTicks;
-
-    // Jest Values for Jester activities
-    public int jestKillActivity = 100;
-    public int jestMajorActivity = 3;
-    public int jestMinorActivity = 2;
-    public int jestLowestActivity = 1;
 
     public void reset() {
         this.jestCount = 0;
@@ -126,7 +121,7 @@ public class JesterPlayerComponent implements AutoSyncedComponent, ServerTicking
         this.jestVestTicks = GameConstants.getInTicks(0, 30);
         this.hasShank = true;
         this.player.sendMessage(Text.literal("I have 30s to stab someone.").withColor(Noellesroles.JESTER.color()), true);
-        this.addJestCount(this.jestMajorActivity);
+        this.addJestCount(NoellesRolesConstants.Jester_MajorActivity);
         this.player.giveItemStack(WatheItems.SHANK.getDefaultStack());
     }
 

@@ -7,6 +7,7 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +38,7 @@ public abstract class DelusionPlayerApplyMixin {
                         if (gameWorldComponent.isRole(poisoner, Noellesroles.JESTER)) {
                             JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(poisonerEntity);
                             poisonerEntity.sendMessage(Text.translatable("tip.jester.delusion_poisoned").withColor(Noellesroles.JESTER.color()), true);
-                            jesterPlayerComponent.jestCount += jesterPlayerComponent.jestMajorActivity;
+                            jesterPlayerComponent.jestCount += NoellesRolesConstants.Jester_MajorActivity;
                             jesterPlayerComponent.sync();
                         }
                         if (gameWorldComponent.isRole(poisoner, Noellesroles.CONSPIRATOR)) {

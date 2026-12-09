@@ -137,6 +137,7 @@
   "tip.voodoo.hint.tracking_failed": "Your track dissipates into nothingness. Perhaps they wandered too far from you or has perished.",
   "tip.voodoo.hint.evil_tracked_warning": "You feel a force over you as if you're being watched.",
   "tip.voodoo.hint.invalid_target_track": "Get close to see the name of another player to track them.",
+  "tip.coroner.body_ability": "Use %s on a body to see more information.",
 
   "subtitles.noellesroles.role_mine_beep": "Role Mine Beeps"
 }

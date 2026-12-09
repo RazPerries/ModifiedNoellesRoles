@@ -70,7 +70,7 @@ public abstract class CoronerHudMixin {
                 for (Role role : WatheRoles.ROLES) {
                     if (role.identifier().equals(bodyDeathReasonComponent.playerRole)) foundRole =role;
                 }
-                if ((shouldSeeInfo || Noellesroles.NOISEMAKER.identifier().equals(BodyDeathReasonComponent.KEY.get(NoellesrolesClient.targetBody).playerRole)) && !isVultured) {
+                if (((shouldSeeInfo || Noellesroles.NOISEMAKER.identifier().equals(BodyDeathReasonComponent.KEY.get(NoellesrolesClient.targetBody).playerRole)) && !isVultured) || (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.CORONER) && BodyDeathReasonComponent.KEY.get(NoellesrolesClient.targetBody).isExamined)) {
                     Text roleInfo = Text.translatable("hud.coroner.role_info").withColor(Colors.RED).append(Harpymodloader.getRoleName(foundRole).withColor(foundRole.color()));
                     context.drawTextWithShadow(renderer, roleInfo, -renderer.getWidth(roleInfo) / 2, 48, Colors.WHITE);
                 }
@@ -78,8 +78,9 @@ public abstract class CoronerHudMixin {
                 for (Modifier modifier : HMLModifiers.MODIFIERS) {
                     if (modifier.identifier().equals(bodyDeathReasonComponent.playerModifier)) foundModifier = modifier;
                 }
-                if ((worldModifierComponent.isModifier(MinecraftClient.getInstance().player, Noellesroles.GRAVEROBBER) || WatheClient.isPlayerSpectatingOrCreative()
-                        || Noellesroles.NOISEMAKER.identifier().equals(BodyDeathReasonComponent.KEY.get(NoellesrolesClient.targetBody).playerRole)) && !bodyDeathReasonComponent.vultured) {
+                if (((worldModifierComponent.isModifier(MinecraftClient.getInstance().player, Noellesroles.GRAVEROBBER) || WatheClient.isPlayerSpectatingOrCreative()
+                        || Noellesroles.NOISEMAKER.identifier().equals(bodyDeathReasonComponent.playerRole)) && !bodyDeathReasonComponent.vultured)
+                    || (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.CORONER) && !bodyDeathReasonComponent.vultured && bodyDeathReasonComponent.isExamined)) {
                     if (foundModifier == null) {
                         Text modifierInfo = Text.translatable("hud.coroner.modifier_info_no_modifier").withColor(Colors.RED);
                         context.drawTextWithShadow(renderer, modifierInfo, -renderer.getWidth(modifierInfo) / 2, 64, Colors.WHITE);
