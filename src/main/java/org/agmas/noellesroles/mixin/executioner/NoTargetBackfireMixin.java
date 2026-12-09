@@ -16,12 +16,12 @@ import java.util.UUID;
 public class NoTargetBackfireMixin {
     @WrapOperation(method = "receive(Ldev/doctor4t/wathe/util/GunShootPayload;Lnet/fabricmc/fabric/api/networking/v1/ServerPlayNetworking$Context;)V", at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameWorldComponent;isInnocent(Lnet/minecraft/entity/player/PlayerEntity;)Z", ordinal = 0))
     private boolean noBackfire(GameWorldComponent instance, PlayerEntity player, Operation<Boolean> original) {
-        GameWorldComponent gameWorldComponent = (GameWorldComponent) GameWorldComponent.KEY.get(player.getWorld());
+        GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
         for (UUID uuid : gameWorldComponent.getAllWithRole(Noellesroles.EXECUTIONER)) {
             PlayerEntity executioner = player.getWorld().getPlayerByUuid(uuid);
             if (executioner == null) continue;
             ExecutionerPlayerComponent executionerPlayerComponent = ExecutionerPlayerComponent.KEY.get(executioner);
-            if (executionerPlayerComponent.target.equals(player.getUuid()) && (!gameWorldComponent.isRole(executioner, Noellesroles.EXECUTIONER))) {
+            if (executionerPlayerComponent.target.equals(player.getUuid())) {
                 return false;
             }
         }
