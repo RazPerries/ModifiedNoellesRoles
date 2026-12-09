@@ -1,7 +1,6 @@
 package org.agmas.noellesroles.client;
 
 import com.google.common.collect.Maps;
-import dev.doctor4t.ratatouille.util.TextUtils;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.client.util.WatheItemTooltips;
@@ -18,11 +17,7 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.ModItems;
@@ -88,11 +83,11 @@ public class NoellesrolesClient implements ClientModInitializer {
                         if (client.crosshairTarget.getType() == HitResult.Type.ENTITY) {
                             Entity entity = ((EntityHitResult) client.crosshairTarget).getEntity();
                             if (entity instanceof PlayerEntity targetPlayer && targetPlayer != MinecraftClient.getInstance().player) {
-                                ClientPlayNetworking.send(new VoodooTrackC2SPacket(targetPlayer.getUuid()));
+                                ClientPlayNetworking.send(new VoodooTrackC2SPacket(targetPlayer.getUuid(), false));
                             }
                         }
                         else {
-                            ClientPlayNetworking.send(new VoodooTrackC2SPacket(MinecraftClient.getInstance().player.getUuid()));
+                            ClientPlayNetworking.send(new VoodooTrackC2SPacket(MinecraftClient.getInstance().player.getUuid(), false));
                         }
                         return;
                     }

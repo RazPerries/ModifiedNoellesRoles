@@ -8,6 +8,7 @@ import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import org.agmas.noellesroles.AbilityPlayerComponent;
+import org.agmas.noellesroles.NoellesRolesConstants;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.client.NoellesrolesClient;
 import org.agmas.noellesroles.voodoo.VoodooPlayerComponent;
@@ -30,9 +31,9 @@ public abstract class VoodooHudMixin {
         if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VOODOO)) {
             int drawY = context.getScaledWindowHeight();
 
-            Text line = Text.translatable("tip.voodoo.select_target", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText(), voodooPlayerComponent.abilityCost);
+            Text line = Text.translatable("tip.voodoo.select_target", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText(), NoellesRolesConstants.Voodoo_AbilityCost);
 
-            if (voodooPlayerComponent.hasTarget) {
+            if (voodooPlayerComponent.hasTarget()) {
                 line = Text.translatable("tip.voodoo.target_tracked", NoellesrolesClient.abilityBind.getBoundKeyLocalizedText());
             }
 

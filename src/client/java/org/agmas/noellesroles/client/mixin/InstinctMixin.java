@@ -105,6 +105,7 @@ public abstract class InstinctMixin {
                 TrapperPlayerComponent trapperPlayerComponent = TrapperPlayerComponent.KEY.get(target);
                 if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER) && trapperPlayerComponent.getGlowTicks() > 0) {
                     cir.setReturnValue(Noellesroles.TRAPPER.color());
+                    cir.cancel();
                 }
             }
             // Voodoo

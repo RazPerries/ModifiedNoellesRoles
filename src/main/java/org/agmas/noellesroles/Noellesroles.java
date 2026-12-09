@@ -577,43 +577,81 @@ public class Noellesroles implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(Noellesroles.VOODOO_PACKET, (payload, context) -> {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(context.player().getWorld());
             if (gameWorldComponent.isRole(context.player(), VOODOO) && GameFunctions.isPlayerAliveAndSurvival(context.player())) {
-
                 AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(context.player());
-                if (abilityPlayerComponent.cooldown <= 0) {
-                    VoodooPlayerComponent voodooPlayerComponent = VoodooPlayerComponent.KEY.get(context.player());
-                    PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(context.player());
-                    if (!voodooPlayerComponent.hasTarget) {
-
-                        if (playerShopComponent.balance >= voodooPlayerComponent.abilityCost) {
-                            if (payload.player() != null && !payload.player().equals(context.player().getUuid())) {
-                                playerShopComponent.setBalance(playerShopComponent.balance - voodooPlayerComponent.abilityCost);
-                                voodooPlayerComponent.setTarget(payload.player());
-                                context.player().sendMessage(Text.translatable("tip.voodoo.hint.target_chosen").withColor(Noellesroles.VOODOO.color()), true);
-                                abilityPlayerComponent.cooldown = GameConstants.getInTicks(0, 10);
-                            } else {
-                                context.player().sendMessage(Text.translatable("tip.voodoo.hint.invalid_target_track").withColor(Noellesroles.VOODOO.color()), true);
-                            }
-                        } else {
-                            context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", voodooPlayerComponent.abilityCost).withColor(Noellesroles.VOODOO.color()), true);
-                        }
-                    } else {
+                if (abilityPlayerComponent.cooldown > 0) return;
+                VoodooPlayerComponent voodooPlayerComponent = VoodooPlayerComponent.KEY.get(context.player());
+                PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(context.player());
+                // IF USING ALT ABILITY
+                if (payload.isAltAbility()) {
+                    // cannot afford
+                    if (playerShopComponent.balance < NoellesRolesConstants.Voodoo_Alt_AbilityCost) {
+                        context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", NoellesRolesConstants.Voodoo_Alt_AbilityCost).withColor(Noellesroles.VOODOO.color()), true);
+                        return;
+                    }
+                    // if targetPlayer is null, not alive, or too far away, then fail
+                    if (payload.player() == null || payload.player().equals(context.player().getUuid())
+                            || !GameFunctions.isPlayerAliveAndSurvival(context.player().getWorld().getPlayerByUuid(payload.player()))
+                            || context.player().squaredDistanceTo(context.player().getWorld().getPlayerByUuid(payload.player())) > NoellesRolesConstants.Voodoo_Alt_AbilityBlockRange * 50) {
+                        context.player().sendMessage(Text.translatable("tip.voodoo.hint.tracking_failed").withColor(Noellesroles.VOODOO.color()), true);
+                        playerShopComponent.setBalance(playerShopComponent.balance - (NoellesRolesConstants.Voodoo_Alt_AbilityCost - NoellesRolesConstants.Voodoo_Alt_AbilityRefund));
+                        abilityPlayerComponent.cooldown = NoellesRolesConstants.Voodoo_FailCooldown;
+                        abilityPlayerComponent.sync();
+                        return;
+                    }
+                    // if successful
+                    // if killer/accomplice
+                    PlayerEntity targetPlayer = context.player().getWorld().getPlayerByUuid(payload.player());
+                    if (gameWorldComponent.canUseKillerFeatures(targetPlayer) || KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(targetPlayer))) {
+                        targetPlayer.sendMessage(Text.translatable("tip.voodoo.hint.evil_tracked_warning").withColor(WatheRoles.KILLER.color()), true);
+                        targetPlayer.playSoundToPlayer(SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, SoundCategory.PLAYERS, 0.3f, 0.8f);
+                    }
+                    voodooPlayerComponent.setTarget(payload.player());
+                    voodooPlayerComponent.setGlow(NoellesRolesConstants.Voodoo_Alt_AbilityGlow);
+                    context.player().sendMessage(Text.translatable("tip.voodoo.hint.tracking_active").withColor(Noellesroles.VOODOO.color()), true);
+                    playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Voodoo_Alt_AbilityCost);
+                    abilityPlayerComponent.cooldown = (NoellesRolesConstants.Voodoo_AbilityUsedCooldown + NoellesRolesConstants.Voodoo_Alt_AbilityGlow);
+                } else {
+                    // IF USING REGULAR ABILITY
+                    if (voodooPlayerComponent.hasTarget()) {
                         PlayerEntity targetPlayer = context.player().getWorld().getPlayerByUuid(voodooPlayerComponent.target);
-                        if (!targetPlayer.isSpectator() && context.player().squaredDistanceTo(targetPlayer) <= 50 * 50) {
-                            if (gameWorldComponent.canUseKillerFeatures(targetPlayer) || KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(targetPlayer))) {
-                                targetPlayer.sendMessage(Text.translatable("tip.voodoo.hint.evil_tracked_warning").formatted(Formatting.RED), true);
-                            }
-                            voodooPlayerComponent.startGlow();
-                            context.player().sendMessage(Text.translatable("tip.voodoo.hint.tracking_active").withColor(Noellesroles.VOODOO.color()), true);
-                            abilityPlayerComponent.cooldown = GameConstants.getInTicks(0, 90);
-                        } else {
+                        // If targetPlayer is not alive or too far
+                        if (!GameFunctions.isPlayerAliveAndSurvival(targetPlayer) || context.player().squaredDistanceTo(targetPlayer) > NoellesRolesConstants.Voodoo_AbilityBlockRange * 50) {
                             voodooPlayerComponent.abilityFail();
-                            playerShopComponent.addToBalance(voodooPlayerComponent.abilityCost/2);
+                            playerShopComponent.addToBalance(NoellesRolesConstants.Voodoo_AbilityRefund);
                             context.player().sendMessage(Text.translatable("tip.voodoo.hint.tracking_failed").withColor(Noellesroles.VOODOO.color()), true);
-                            abilityPlayerComponent.cooldown = GameConstants.getInTicks(0, 20);
+                            abilityPlayerComponent.cooldown = NoellesRolesConstants.Voodoo_FailCooldown;
+                            abilityPlayerComponent.sync();
+                            return;
+                        }
+                        // if successful
+                        // if killer/accomplice
+                        if (gameWorldComponent.canUseKillerFeatures(targetPlayer) || KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(targetPlayer))) {
+                            targetPlayer.sendMessage(Text.translatable("tip.voodoo.hint.evil_tracked_warning").withColor(WatheRoles.KILLER.color()), true);
+                            targetPlayer.playSoundToPlayer(SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, SoundCategory.PLAYERS, 0.3f, 0.8f);
+                        }
+                        voodooPlayerComponent.setGlow(NoellesRolesConstants.Voodoo_AbilityGlow);
+                        context.player().sendMessage(Text.translatable("tip.voodoo.hint.tracking_active").withColor(Noellesroles.VOODOO.color()), true);
+                        abilityPlayerComponent.cooldown = (NoellesRolesConstants.Voodoo_AbilityUsedCooldown + NoellesRolesConstants.Voodoo_AbilityGlow);
+                    } else {
+                        // cannot afford
+                        if (playerShopComponent.balance < NoellesRolesConstants.Voodoo_AbilityCost) {
+                            context.player().sendMessage(Text.translatable("tip.noellesroles.ability_cannot_afford", NoellesRolesConstants.Voodoo_AbilityCost).withColor(Noellesroles.VOODOO.color()), true);
+                            return;
+                        }
+                        // if payload is real
+                        if (payload.player() != null && !payload.player().equals(context.player().getUuid())
+                                && GameFunctions.isPlayerAliveAndSurvival(context.player().getWorld().getPlayerByUuid(payload.player()))) {
+                            playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Voodoo_AbilityCost);
+                            voodooPlayerComponent.setTarget(payload.player());
+                            context.player().sendMessage(Text.translatable("tip.voodoo.hint.target_chosen").withColor(Noellesroles.VOODOO.color()), true);
+                            abilityPlayerComponent.cooldown = NoellesRolesConstants.Voodoo_ChosenCooldown;
+                        } else {
+                            context.player().sendMessage(Text.translatable("tip.voodoo.hint.invalid_target_track").withColor(Noellesroles.VOODOO.color()), true);
+                            return;
                         }
                     }
-                    voodooPlayerComponent.sync();
                 }
+                voodooPlayerComponent.sync();
                 abilityPlayerComponent.sync();
             }
         });

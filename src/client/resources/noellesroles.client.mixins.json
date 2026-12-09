@@ -39,7 +39,12 @@
     "trapper.TrapperShopMixin",
     "voodoo.VoodooHudMixin",
     "vulture.VultureEatenBodyMixin",
-    "vulture.VultureHudMixin"
+    "vulture.VultureHudMixin",
+    "vulture.VultureHudMixin",
+    "framing.ConspiratorShopMixin",
+    "jester.JesterHudMixin",
+    "voodoo.VoodooHudMixin",
+    "voodoo.VoodooScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
