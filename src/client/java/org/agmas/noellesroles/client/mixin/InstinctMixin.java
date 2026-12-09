@@ -173,4 +173,17 @@ public abstract class InstinctMixin {
             }
         }
     }
+
+    @ModifyReturnValue(method = "isNightVisionEnabled", at = @At("RETURN"))
+    private static boolean roleNightVision(boolean original) {
+        if (WatheClient.isPlayerAliveAndInSurvival()) {
+            GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld());
+            if (gameWorldComponent.isRole(MinecraftClient.getInstance().player, Noellesroles.VULTURE)) {
+                if (instinctKeybind.isPressed()) {
+                    return true;
+                }
+            }
+        }
+        return original;
+    }
 }
