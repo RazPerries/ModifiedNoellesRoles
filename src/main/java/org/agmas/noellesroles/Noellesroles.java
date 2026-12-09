@@ -438,37 +438,6 @@ public class Noellesroles implements ModInitializer {
                 }
             }
         }));
-        ServerTickEvents.END_WORLD_TICK.register((world) -> {
-            Integer baseBalanceToAdd = GameConstants.PASSIVE_MONEY_TICKER.apply(world.getTime());
-            if (baseBalanceToAdd != null && baseBalanceToAdd > 0) {
-                WorldModifierComponent worldModifierComponent = WorldModifierComponent.KEY.get(world);
-                GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(world);
-                for (ServerPlayerEntity player : world.getPlayers()) {
-                    if (GameFunctions.isPlayerAliveAndSurvival(player) && worldModifierComponent.isModifier(player, CELEBRITY) || gameWorldComponent.isRole(player, CONSPIRATOR)) {
-                        int nearbyPlayers = 0;
-                        for (ServerPlayerEntity otherPlayer : world.getPlayers()) {
-                            if (otherPlayer != player && GameFunctions.isPlayerAliveAndSurvival(otherPlayer)) {
-                                Role otherRole = gameWorldComponent.getRole(otherPlayer);
-                                boolean isActualKiller = otherRole != null && (otherRole.canUseKiller() || KILLER_SIDED_NEUTRALS.contains(otherRole));
-                                if (!isActualKiller && player.squaredDistanceTo(otherPlayer) <= 5.0 * 5.0) {
-                                    nearbyPlayers++;
-                                }
-                            }
-                        }
-                        if (nearbyPlayers > 2) {
-                            if (worldModifierComponent.isModifier(player, CELEBRITY)) {
-                                int extraGold = Math.min((nearbyPlayers - 2) * 5, 15);
-                                PlayerShopComponent.KEY.get(player).addToBalance(extraGold);
-                            }
-                            if (gameWorldComponent.isRole(player, CONSPIRATOR)) {
-                                int extraGold = Math.min((nearbyPlayers - 1) * 5, 20);
-                                PlayerShopComponent.KEY.get(player).addToBalance(extraGold);
-                            }
-                        }
-                    }
-                }
-            }
-        });
         if (!NoellesRolesConfig.HANDLER.instance().shitpostRoles) {
             HarpyModLoaderConfig.HANDLER.load();
             if (!HarpyModLoaderConfig.HANDLER.instance().disabled.contains(BETTER_VIGILANTE_ID.toString())) {
@@ -482,7 +451,6 @@ public class Noellesroles implements ModInitializer {
 
 
     }
-
 
     public void registerPackets() {
         ServerPlayNetworking.registerGlobalReceiver(Noellesroles.MORPH_PACKET, (payload, context) -> {
@@ -526,7 +494,7 @@ public class Noellesroles implements ModInitializer {
                         vulturePlayerComponent.bodiesEaten++;
                         vulturePlayerComponent.sync();
                         context.player().getServerWorld().playSound(null, context.player().getBlockPos(), SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.MASTER, 1.0F, 0.5F);
-                        context.player().addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 2));
+                        context.player().addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 1));
                         if (vulturePlayerComponent.bodiesEaten >= vulturePlayerComponent.bodiesRequired) {
                             ArrayList<Role> shuffledKillerRoles = new ArrayList<>(WatheRoles.ROLES);
                             shuffledKillerRoles.removeIf(role -> Harpymodloader.NON_MURDER_ROLES.contains(role) || Harpymodloader.VANNILA_ROLES.contains(role) || !role.canUseKiller() || HarpyModLoaderConfig.HANDLER.instance().disabled.contains(role.identifier().toString()));

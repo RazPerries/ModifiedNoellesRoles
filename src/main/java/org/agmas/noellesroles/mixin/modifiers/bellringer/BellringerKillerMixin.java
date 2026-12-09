@@ -1,4 +1,4 @@
-package org.agmas.noellesroles.mixin.bellringer;
+package org.agmas.noellesroles.mixin.modifiers.bellringer;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;

@@ -1,4 +1,4 @@
-package org.agmas.noellesroles.mixin.iron_will;
+package org.agmas.noellesroles.mixin.modifiers.iron_will;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

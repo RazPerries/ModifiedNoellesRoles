@@ -3,6 +3,8 @@ package org.agmas.noellesroles.mixin.framing;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerOutsideComponent;
+import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.gamemode.MurderGameMode;
 import net.minecraft.entity.player.PlayerEntity;
 import org.agmas.noellesroles.Noellesroles;
@@ -14,12 +16,14 @@ public abstract class FramingPassiveIncomeMixin {
 
     @WrapOperation(method = "tickServerGameLoop", at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameWorldComponent;canUseKillerFeatures(Lnet/minecraft/entity/player/PlayerEntity;)Z"))
     public boolean passiveMoneyGeneration(GameWorldComponent instance, PlayerEntity player, Operation<Boolean> original) {
-        if (instance.isRole(player, Noellesroles.NOISEMAKER)
+        if (PlayerOutsideComponent.KEY.get(player).getOutsideTicks() < GameConstants.OUTSIDE_PENALTY_MINOR
+        && (instance.isRole(player, Noellesroles.NOISEMAKER)
         || instance.isRole(player, Noellesroles.MIMIC)
         || instance.isRole(player, Noellesroles.JESTER)
         || instance.isRole(player, Noellesroles.EXECUTIONER)
         || instance.isRole(player, Noellesroles.VULTURE)
-        || instance.isRole(player, Noellesroles.CONSPIRATOR)) return true;
+        || instance.isRole(player, Noellesroles.CONSPIRATOR)
+        )) return true;
         return original.call(instance,player);
     }
 

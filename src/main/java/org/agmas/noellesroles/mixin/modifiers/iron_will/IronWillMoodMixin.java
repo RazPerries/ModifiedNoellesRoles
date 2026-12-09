@@ -1,4 +1,4 @@
-package org.agmas.noellesroles.mixin.iron_will;
+package org.agmas.noellesroles.mixin.modifiers.iron_will;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;

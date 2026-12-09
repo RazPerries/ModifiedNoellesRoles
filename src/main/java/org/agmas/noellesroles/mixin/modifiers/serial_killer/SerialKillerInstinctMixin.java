@@ -1,4 +1,4 @@
-package org.agmas.noellesroles.mixin.serial_killer;
+package org.agmas.noellesroles.mixin.modifiers.serial_killer;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.cca.PlayerInstinctComponent;
