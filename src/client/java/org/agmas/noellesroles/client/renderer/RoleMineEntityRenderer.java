@@ -18,6 +18,8 @@ import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.entities.RoleMineEntity;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.UUID;
+
 public class RoleMineEntityRenderer extends EntityRenderer<RoleMineEntity> {
     float scale = 0;
     ItemRenderer itemRenderer;
@@ -38,9 +40,10 @@ public class RoleMineEntityRenderer extends EntityRenderer<RoleMineEntity> {
     }
 
     public void render(@NotNull RoleMineEntity roleMine, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
-        if (((roleMine.age >= 2 || !(this.dispatcher.camera.getFocusedEntity().squaredDistanceTo(roleMine) < (double)12.25F)) && GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER))
-                || WatheClient.isPlayerSpectatingOrCreative()
-                || ((MinecraftClient.getInstance().player.squaredDistanceTo(roleMine) <= (1.5 * 5.0) || roleMine.age <= 3 * 20) && !GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isInnocent(MinecraftClient.getInstance().player))) {
+        UUID owner = roleMine.getOwner();
+        if ((roleMine.age >= 2 || !(this.dispatcher.camera.getFocusedEntity().squaredDistanceTo(roleMine) < (double)12.25F)) && (GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER)
+                || WatheClient.isPlayerSpectatingOrCreative() || MinecraftClient.getInstance().player.getUuid().equals(owner)
+                || ((MinecraftClient.getInstance().player.squaredDistanceTo(roleMine) <= (1.5 * 5.0) || roleMine.age <= 3 * 20) && !GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isInnocent(MinecraftClient.getInstance().player)))) {
             matrices.push();
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-roleMine.getYaw()));
             matrices.translate(0.0F, (float)roleMine.hashCode() % 24.0F * 1.0E-4F, 0.0F);

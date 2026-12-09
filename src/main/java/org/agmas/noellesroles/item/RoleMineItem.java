@@ -40,8 +40,8 @@ public class RoleMineItem extends Item implements AdventureUsable {
                 Vec3d spawnPos = context.getHitPos();
                 roleMineEntity.setPosition(spawnPos.getX(), spawnPos.getY(), spawnPos.getZ());
                 roleMineEntity.setYaw(player.getHeadYaw());
-                roleMineEntity.owner = player.getUuid();
-                roleMineEntity.trackedPlayer = TrapperPlayerComponent.KEY.get(player).getTrackedPlayer();
+                roleMineEntity.setOwner(player.getUuid());
+                roleMineEntity.setTrackedPlayer(TrapperPlayerComponent.KEY.get(player).getTrackedPlayer());
                 world.spawnEntity(roleMineEntity);
                 TrapperPlayerComponent.KEY.get(player).setTrackedPlayer(player.getUuid());
                 player.playSoundToPlayer(SoundEvents.BLOCK_LANTERN_PLACE, SoundCategory.PLAYERS, 0.5F, 1.0F);
