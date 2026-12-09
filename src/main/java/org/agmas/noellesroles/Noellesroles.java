@@ -52,6 +52,7 @@ import org.agmas.noellesroles.coroner.BodyDeathReasonComponent;
 import org.agmas.noellesroles.executioner.ExecutionerPlayerComponent;
 import org.agmas.noellesroles.framing.ConspiratorShopEntry;
 import org.agmas.noellesroles.framing.FramingShopEntry;
+import org.agmas.noellesroles.framing.JesterShopEntry;
 import org.agmas.noellesroles.jester.JesterPlayerComponent;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import org.agmas.noellesroles.packet.*;
@@ -174,35 +175,57 @@ public class Noellesroles implements ModInitializer {
         VANNILA_ROLE_IDS.add(WatheRoles.CIVILIAN.identifier());
         VANNILA_ROLE_IDS.add(WatheRoles.KILLER.identifier());
 
-        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 50, ShopEntry.Type.TOOL));
-        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.CROWBAR.getDefaultStack(), 40, ShopEntry.Type.TOOL));
-        FRAMING_ROLES_SHOP.add(new FramingShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 30, ShopEntry.Type.POISON));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 35, ShopEntry.Type.TOOL));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.CROWBAR.getDefaultStack(), 30, ShopEntry.Type.TOOL));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 20, ShopEntry.Type.POISON));
         FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.NOTE.getDefaultStack(), 5, ShopEntry.Type.TOOL));
-        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
-        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 20, ShopEntry.Type.TOOL));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 5, ShopEntry.Type.TOOL));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 15, ShopEntry.Type.TOOL));
+        FRAMING_ROLES_SHOP.add(new FramingShopEntry(WatheItems.TRASH_ITEM.getDefaultStack(), 0, ShopEntry.Type.TOOL) {
+            @Override
+            public boolean onBuy(@NotNull PlayerEntity player) {
+                return PlayerShopComponent.useTrash(player);
+            }
+        });
 
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.SHANK.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 70, ShopEntry.Type.TOOL));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 30, ShopEntry.Type.POISON));
+
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.SHANK.getDefaultStack(), 250, ShopEntry.Type.WEAPON));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 150, ShopEntry.Type.WEAPON));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 35, ShopEntry.Type.TOOL));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 20, ShopEntry.Type.POISON));
         CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.NOTE.getDefaultStack(), 10, ShopEntry.Type.TOOL));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.BODY_BAG.getDefaultStack(), 100, ShopEntry.Type.TOOL));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.CROWBAR.getDefaultStack(), 50, ShopEntry.Type.TOOL));
-        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 40, ShopEntry.Type.TOOL));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 5, ShopEntry.Type.TOOL));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.BODY_BAG.getDefaultStack(), 75, ShopEntry.Type.TOOL));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.CROWBAR.getDefaultStack(), 30, ShopEntry.Type.TOOL));
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 15, ShopEntry.Type.TOOL));
         CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.BLACKOUT.getDefaultStack(), 200, ShopEntry.Type.TOOL) {
             @Override
             public boolean onBuy(@NotNull PlayerEntity player) {
                 return PlayerShopComponent.useBlackout(player);
             }
         });
+        CONSPIRATOR_SHOP.add(new ConspiratorShopEntry(WatheItems.TRASH_ITEM.getDefaultStack(), 0, ShopEntry.Type.TOOL) {
+            @Override
+            public boolean onBuy(@NotNull PlayerEntity player) {
+                return PlayerShopComponent.useTrash(player);
+            }
+        });
 
-        JESTER_SHOP.add(new FramingShopEntry(ModItems.JESTER_VEST.getDefaultStack(), 100, ShopEntry.Type.WEAPON));
-        JESTER_SHOP.add(new FramingShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 50, ShopEntry.Type.TOOL));
-        JESTER_SHOP.add(new FramingShopEntry(WatheItems.CROWBAR.getDefaultStack(), 40, ShopEntry.Type.TOOL));
-        JESTER_SHOP.add(new FramingShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 30, ShopEntry.Type.POISON));
-        JESTER_SHOP.add(new FramingShopEntry(WatheItems.NOTE.getDefaultStack(), 5, ShopEntry.Type.TOOL));
-        JESTER_SHOP.add(new FramingShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
-        JESTER_SHOP.add(new FramingShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 20, ShopEntry.Type.TOOL));
+
+        JESTER_SHOP.add(new JesterShopEntry(ModItems.JESTER_VEST.getDefaultStack(), 75, ShopEntry.Type.WEAPON));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 35, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.CROWBAR.getDefaultStack(), 30, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new JesterShopEntry(ModItems.DELUSION_VIAL.getDefaultStack(), 20, ShopEntry.Type.POISON));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.NOTE.getDefaultStack(), 5, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.MALICE_BOOSTER.getDefaultStack(), 15, ShopEntry.Type.TOOL));
+        JESTER_SHOP.add(new JesterShopEntry(WatheItems.TRASH_ITEM.getDefaultStack(), 0, ShopEntry.Type.TOOL) {
+            @Override
+            public boolean onBuy(@NotNull PlayerEntity player) {
+                return PlayerShopComponent.useTrash(player);
+            }
+        });
+
 
         NoellesRolesConfig.HANDLER.load();
         ModItems.init();

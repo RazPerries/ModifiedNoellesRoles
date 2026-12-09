@@ -29,23 +29,25 @@ public abstract class DelusionPlayerApplyMixin {
     private void jesterPoisonCheck(int ticks, @NotNull UUID poisoner, boolean isFakePoison, CallbackInfo ci) {
         if (player.getWorld().getPlayerByUuid(poisoner) == null) return;
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
-        if (gameWorldComponent.isRole(poisoner, Noellesroles.JESTER) || gameWorldComponent.isRole(poisoner, Noellesroles.CONSPIRATOR)) {
-            if (!gameWorldComponent.canUseKillerFeatures(player) || !Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(player))) {
+        if (gameWorldComponent.canUseKillerFeatures(player) || Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(player))) return;
+        if (Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(poisoner))) {
+            PlayerEntity poisonerEntity = player.getWorld().getPlayerByUuid(poisoner);
+            if (isFakePoison) {
+                if (GameFunctions.isPlayerAliveAndSurvival(poisonerEntity)) {
+                    PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(poisonerEntity);
+                    if (!gameWorldComponent.isRole(poisoner, Noellesroles.JESTER)) {
+                        poisonerEntity.sendMessage(Text.translatable("tip.conspirator.delusion_reimbursement").withColor(Colors.LIGHT_GRAY), true);
+                    }
+                    playerShopComponent.addToBalance(50);
 
-                PlayerEntity poisonerEntity = player.getWorld().getPlayerByUuid(poisoner);
-                if (isFakePoison) {
-                    if (GameFunctions.isPlayerAliveAndSurvival(poisonerEntity)) {
-                        if (gameWorldComponent.isRole(poisoner, Noellesroles.JESTER)) {
-                            JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(poisonerEntity);
-                            poisonerEntity.sendMessage(Text.translatable("tip.jester.delusion_poisoned").withColor(Noellesroles.JESTER.color()), true);
-                            jesterPlayerComponent.jestCount += NoellesRolesConstants.Jester_MajorActivity;
-                            jesterPlayerComponent.sync();
-                        }
-                        if (gameWorldComponent.isRole(poisoner, Noellesroles.CONSPIRATOR)) {
-                            PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(poisonerEntity);
-                            poisonerEntity.sendMessage(Text.translatable("tip.conspirator.delusion_reimbursement").withColor(Colors.LIGHT_GRAY), true);
-                            playerShopComponent.addToBalance(75);
-                        }
+                    if (gameWorldComponent.isRole(poisoner, Noellesroles.JESTER)) {
+                        JesterPlayerComponent jesterPlayerComponent = JesterPlayerComponent.KEY.get(poisonerEntity);
+                        poisonerEntity.sendMessage(Text.translatable("tip.jester.delusion_poisoned").withColor(Noellesroles.JESTER.color()), true);
+                        jesterPlayerComponent.jestCount += NoellesRolesConstants.Jester_MajorActivity;
+                        jesterPlayerComponent.sync();
+                    }
+                    if (gameWorldComponent.isRole(poisoner, Noellesroles.CONSPIRATOR)) {
+                        playerShopComponent.addToBalance(25);
                     }
                 }
             }
