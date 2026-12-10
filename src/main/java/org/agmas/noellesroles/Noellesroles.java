@@ -299,10 +299,6 @@ public class Noellesroles implements ModInitializer {
             if (modifier.equals(FEATHER)) {
                 playerEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, StatusEffectInstance.INFINITE, 0, true, false));
             }
-            if (modifier.equals(CELEBRITY)) {
-                PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(playerEntity);
-                playerShopComponent.setBalance(playerShopComponent.balance - 25);
-            }
             if (modifier.equals(GRAVEROBBER)) {
                 playerEntity.giveItemStack(ModItems.MODIFIER_STEALER.getDefaultStack());
                 playerEntity.giveItemStack(ModItems.MODIFIER_STEALER.getDefaultStack());

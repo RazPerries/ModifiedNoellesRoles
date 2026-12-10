@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.item;
 
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerArmorComponent;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.util.AdventureUsable;
@@ -9,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.Colors;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
@@ -24,6 +26,14 @@ public class JesterVestItem extends Item implements AdventureUsable {
 
     public TypedActionResult<ItemStack> use(World world, @NotNull PlayerEntity user, Hand hand) {
         if (!world.isClient) {
+            if (!GameWorldComponent.KEY.get(world).isRole(user, Noellesroles.JESTER)) {
+                PlayerArmorComponent playerArmorComponent = PlayerArmorComponent.KEY.get(user);
+                playerArmorComponent.giveArmorTicks(GameConstants.getInTicks(0,15));
+                user.playSoundToPlayer(SoundEvents.ITEM_WOLF_ARMOR_REPAIR, SoundCategory.MASTER, 0.2F, 1F);
+                user.sendMessage(Text.literal("This armor is crudely made and won't last long.").withColor(Colors.LIGHT_GRAY), true);
+                user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(1, user);
+                return TypedActionResult.success(user.getStackInHand(hand));
+            }
             if (JesterPlayerComponent.KEY.get(user).hasShank) {
                 user.sendMessage(Text.literal("I already have a shank.").withColor(Noellesroles.JESTER.color()), true);
                 return TypedActionResult.success(user.getStackInHand(hand));

@@ -26,7 +26,8 @@ public abstract class DelusionPlayerApplyMixin {
     @Shadow @Final private PlayerEntity player;
 
     @Inject(method = "setPoisonTicks", at = @At("HEAD"))
-    private void jesterPoisonCheck(int ticks, @NotNull UUID poisoner, boolean isFakePoison, CallbackInfo ci) {
+    private void jesterPoisonCheck(int ticks, UUID poisoner, boolean isFakePoison, CallbackInfo ci) {
+        if (poisoner == null || player.getUuid().equals(poisoner)) return;
         if (player.getWorld().getPlayerByUuid(poisoner) == null) return;
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
         if (gameWorldComponent.canUseKillerFeatures(player) || Noellesroles.KILLER_SIDED_NEUTRALS.contains(gameWorldComponent.getRole(player))) return;
