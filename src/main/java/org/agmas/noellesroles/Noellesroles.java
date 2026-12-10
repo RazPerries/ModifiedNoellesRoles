@@ -36,6 +36,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.Colors;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.TypeFilter;
@@ -551,13 +552,15 @@ public class Noellesroles implements ModInitializer {
                 }));
                 if (!playerBodyEntities.isEmpty()) {
                     BodyDeathReasonComponent bodyDeathReasonComponent = BodyDeathReasonComponent.KEY.get(playerBodyEntities.getFirst());
-                    if (!bodyDeathReasonComponent.isExamined && (!Noellesroles.NOISEMAKER.identifier().equals(bodyDeathReasonComponent.playerRole) && !bodyDeathReasonComponent.vultured)) {
-                        context.player().playSoundToPlayer(SoundEvents.ITEM_BUNDLE_REMOVE_ONE, SoundCategory.MASTER, 1.0F, 0.5F);
-                        abilityPlayerComponent.cooldown = NoellesRolesConstants.Coroner_AbilityCooldown;
-                        playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Coroner_BodyAbilityCost);
-                        bodyDeathReasonComponent.isExamined = true;
-                        bodyDeathReasonComponent.sync();
+                    if (bodyDeathReasonComponent.isExamined || (Noellesroles.NOISEMAKER.identifier().equals(bodyDeathReasonComponent.playerRole) && !bodyDeathReasonComponent.vultured)) {
+                        context.player().sendMessage(Text.literal("You already have all the information on this body.").withColor(Colors.LIGHT_GRAY), true);
+                        return;
                     }
+                    context.player().playSoundToPlayer(SoundEvents.ITEM_BUNDLE_REMOVE_ONE, SoundCategory.MASTER, 1.0F, 0.5F);
+                    abilityPlayerComponent.cooldown = NoellesRolesConstants.Coroner_AbilityCooldown;
+                    playerShopComponent.setBalance(playerShopComponent.balance - NoellesRolesConstants.Coroner_BodyAbilityCost);
+                    bodyDeathReasonComponent.isExamined = true;
+                    bodyDeathReasonComponent.sync();
                 }
             }
         });
