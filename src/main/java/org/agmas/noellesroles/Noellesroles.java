@@ -740,7 +740,7 @@ public class Noellesroles implements ModInitializer {
                     }
                 }
                 AbilityPlayerComponent abilityPlayerComponent = AbilityPlayerComponent.KEY.get(context.player());
-                abilityPlayerComponent.cooldown = GameConstants.getInTicks(2, 0);
+                abilityPlayerComponent.cooldown = GameConstants.getInTicks(0, 50);
                 abilityPlayerComponent.sync();
             }
         });

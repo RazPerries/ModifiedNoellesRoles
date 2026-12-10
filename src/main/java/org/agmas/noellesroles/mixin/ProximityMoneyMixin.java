@@ -34,7 +34,7 @@ public abstract class ProximityMoneyMixin {
         WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(serverWorld);
         List<UUID> celebrityPlayers = modifierComponent.getAllWithModifier(Noellesroles.CELEBRITY);
         if (celebrityPlayers.isEmpty()) return;
-        if (GameTimeComponent.KEY.get(serverWorld).getElaspedTime() > GameConstants.getInTicks(0, 15)) return;
+        if (GameTimeComponent.KEY.get(serverWorld).getElaspedTime() < GameConstants.getInTicks(0, 15)) return;
 
         for (UUID playerUUID : celebrityPlayers) {
             PlayerEntity player = serverWorld.getPlayerByUuid(playerUUID);
@@ -62,7 +62,7 @@ public abstract class ProximityMoneyMixin {
         if (!gameComponent.isRunning()) return;
         List<UUID> conspiratorPlayers = gameComponent.getAllWithRole(Noellesroles.CONSPIRATOR);
         if (conspiratorPlayers.isEmpty()) return;
-        if (GameTimeComponent.KEY.get(serverWorld).getElaspedTime() > GameConstants.getInTicks(0, 15)) return;
+        if (GameTimeComponent.KEY.get(serverWorld).getElaspedTime() < GameConstants.getInTicks(0, 15)) return;
 
         for (UUID playerUUID : conspiratorPlayers) {
             PlayerEntity player = serverWorld.getPlayerByUuid(playerUUID);
