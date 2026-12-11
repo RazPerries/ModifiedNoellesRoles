@@ -43,7 +43,7 @@ public class RoleMineEntityRenderer extends EntityRenderer<RoleMineEntity> {
         UUID owner = roleMine.getOwner();
         if ((roleMine.age >= 2 || !(this.dispatcher.camera.getFocusedEntity().squaredDistanceTo(roleMine) < (double)12.25F)) && (GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isRole(MinecraftClient.getInstance().player, Noellesroles.TRAPPER)
                 || WatheClient.isPlayerSpectatingOrCreative() || MinecraftClient.getInstance().player.getUuid().equals(owner)
-                || ((MinecraftClient.getInstance().player.squaredDistanceTo(roleMine) <= (1.5 * 5.0) || roleMine.age <= 3 * 20) && !GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isInnocent(MinecraftClient.getInstance().player)))) {
+                || ((MinecraftClient.getInstance().player.squaredDistanceTo(roleMine) <= (1.3 * 5.0) || roleMine.age <= 3 * 20) && !GameWorldComponent.KEY.get(MinecraftClient.getInstance().player.getWorld()).isInnocent(MinecraftClient.getInstance().player)))) {
             matrices.push();
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-roleMine.getYaw()));
             matrices.translate(0.0F, (float)roleMine.hashCode() % 24.0F * 1.0E-4F, 0.0F);

@@ -33,7 +33,7 @@ public class RoleMineItem extends Item implements AdventureUsable {
         if (!context.getWorld().isClient) {
             if (context.getPlayer().getItemCooldownManager().isCoolingDown(this)) return ActionResult.PASS;
             if (GameWorldComponent.KEY.get(context.getWorld()).getGameStatus() == GameWorldComponent.GameStatus.STOPPING) return ActionResult.PASS;
-            if (context.getSide().equals(Direction.UP) || context.getSide().equals(Direction.DOWN)) {
+            if (context.getSide().equals(Direction.UP)) {
                 PlayerEntity player = context.getPlayer();
                 World world = player.getWorld();
                 RoleMineEntity roleMineEntity = NoellesRolesEntities.ROLE_MINE_ENTITY_ENTITY_TYPE.create(world);
@@ -49,8 +49,8 @@ public class RoleMineItem extends Item implements AdventureUsable {
                     player.getStackInHand(context.getHand()).decrement(1);
                     player.getItemCooldownManager().set(this, GameConstants.ITEM_COOLDOWNS.get(this));
                 }
+                return ActionResult.SUCCESS;
             }
-            return ActionResult.SUCCESS;
         }
         return ActionResult.PASS;
     }

@@ -11,7 +11,7 @@ public class NoellesRolesEntities {
     public static final EntityType<RoleMineEntity> ROLE_MINE_ENTITY_ENTITY_TYPE = Registry.register(
             Registries.ENTITY_TYPE,
             Identifier.of(Noellesroles.MOD_ID, "mine"),
-            EntityType.Builder.create(RoleMineEntity::new, SpawnGroup.MISC).dimensions(0.75f, 0.75f).build("mine")
+            EntityType.Builder.create(RoleMineEntity::new, SpawnGroup.MISC).dimensions(0.65f, 0.3f).build("mine")
     );
     public static void init() {}
 }
