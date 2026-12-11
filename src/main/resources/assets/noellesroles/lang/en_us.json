@@ -91,7 +91,7 @@
   "item.noellesroles.delusion_vial": "Delusion Vial",
   "item.noellesroles.delusion_vial.tooltip": "Use on food/drink trays to apply a fake poison.\nFake poison mimics actual poison without killing the player\nNo CD | Single-Use | Concealed",
   "item.noellesroles.role_mine": "Motion Detector",
-  "item.noellesroles.role_mine.tooltip": "Use on the floor or ceiling to highlight a passing player\nUse on a player for Specific Activation. Sneak + use on air to clear this\nHas an arming time of 3s. Innocents cannot see the trap but Evils can.\n10 CD | Single-Use | Concealed",
+  "item.noellesroles.role_mine.tooltip": "Use on the floor to highlight a passing player\nUse on a player for Specific Activation. Sneak + use on air to clear this\nHas an arming time of 3s. Innocents cannot see the trap but Evils can.\n10 CD | Single-Use | Concealed",
   "item.noellesroles.modifier_stealer": "Modifier Stealer",
   "item.noellesroles.modifier_stealer.tooltip": "Use on a non-vultured body to steal their modifier.\nSingle use, 10s cooldown\nBlacklisted Modifiers: Tiny, Bellringer",
   "item.noellesroles.jester_vest": "Jester Vest",
