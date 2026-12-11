@@ -19,7 +19,6 @@ public class ConfigWorldComponent implements AutoSyncedComponent, ServerTickingC
 
 
     public int defenseVialPrice = 100;
-    public int maximumDefenseVials = 0;
     public int roleMinePrice = 100;
     private final World world;
 
@@ -40,15 +39,12 @@ public class ConfigWorldComponent implements AutoSyncedComponent, ServerTickingC
         masterKeyVisibleCount = NoellesRolesConfig.HANDLER.instance().playerCountToMakeConducterKeyVisible;
         defenseVialPrice = NoellesRolesConfig.HANDLER.instance().defenseVialPrice;
         roleMinePrice = NoellesRolesConfig.HANDLER.instance().roleMinePrice;
-        maximumDefenseVials = NoellesRolesConfig.HANDLER.instance().maximumDefenseVials;
 
         tag.putBoolean("insaneSeesMorphs", this.insaneSeesMorphs);
         tag.putBoolean("masterKeyIsVisible", this.masterKeyIsVisible);
         tag.putInt("masterKeyVisibleCount", this.masterKeyVisibleCount);
-
         tag.putInt("defenseVialPrice", this.defenseVialPrice);
         tag.putInt("roleMinePrice", this.roleMinePrice);
-        tag.putInt("maximumDefenseVials", this.maximumDefenseVials);
     }
 
 
@@ -57,11 +53,8 @@ public class ConfigWorldComponent implements AutoSyncedComponent, ServerTickingC
         if (tag.contains("insaneSeesMorphs"))   this.insaneSeesMorphs = tag.getBoolean("insaneSeesMorphs");
         if (tag.contains("masterKeyIsVisible"))   this.masterKeyIsVisible = tag.getBoolean("masterKeyIsVisible");
         if (tag.contains("masterKeyVisibleCount"))   this.masterKeyVisibleCount = tag.getInt("masterKeyVisibleCount");
-
         if (tag.contains("defenseVialPrice"))   this.defenseVialPrice = tag.getInt("defenseVialPrice");
-        if (tag.contains("roleMinePrice"))   this.roleMinePrice = tag.getInt("roleMinePrice");
-        if (tag.contains("maximumDefenseVials"))   this.maximumDefenseVials = tag.getInt("maximumDefenseVials");
-    }
+        if (tag.contains("roleMinePrice"))   this.roleMinePrice = tag.getInt("roleMinePrice");}
 
     @Override
     public void serverTick() {
